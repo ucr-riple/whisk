@@ -120,6 +120,14 @@ impl Fluid {
     pub fn unit_volume(&self) -> u64 {
         self.unit_volume
     }
+
+    pub fn set_concentration(&mut self, new_concentration: Concentration) {
+        self.concentration = new_concentration;
+    }
+
+    pub fn set_volume(&mut self, new_volume: u64) {
+        self.unit_volume = new_volume;
+    }
 }
 
 #[cfg(test)]
