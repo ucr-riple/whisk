@@ -21,6 +21,12 @@ impl LimitedFloat {
         self.wrapped >= 0 && self.wrapped as f64 <= 1.0f64 / Self::EPSILON
     }
 
+    pub fn abs(&self) -> Self {
+        Self {
+            wrapped: self.wrapped.abs(),
+        }
+    }
+
     pub const EPSILON: f64 = 0.0001;
 }
 

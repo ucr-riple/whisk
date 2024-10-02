@@ -1,6 +1,9 @@
 use egg::{rewrite as rw, *};
+use extractor::GreedyDAGExtractor;
 use fluido_types::{concentration::Concentration, error::MixerGenerationError, fluid::Fluid};
-use std::{collections::HashSet, time::Duration};
+use std::{collections::HashSet, rc::Rc, time::Duration};
+
+mod extractor;
 
 define_language! {
     pub enum MixLang {
@@ -147,6 +150,12 @@ impl Analysis<MixLang> for ArithmeticAnalysis {
 
 fn generate_mix_rules() -> Vec<Rewrite<MixLang, ArithmeticAnalysis>> {
     vec![
+        rw!("differentiate-mixer-conc3";
+            "(mix (fluid ?a ?c) (fluid ?b ?c))" => "(mix (c- (fluid ?a ?c) (fluid 0.01 ?c)) (c+ (fluid ?b ?c) (fluid 0.01 ?c)))"
+             if concentration_valid("?a")),
+        rw!("differentiate-mixer-conc4";
+            "(mix (fluid ?a ?c) (fluid ?b ?c))" => "(mix (c+ (fluid ?a ?c) (fluid 0.01 ?c)) (c- (fluid ?b ?c) (fluid 0.01 ?c)))"
+            if concentration_valid("?a")),
         rw!("differentiate-mixer-conc1";
             "(mix (fluid ?a ?c) (fluid ?b ?c))" => "(mix (c- (fluid ?a ?c) (fluid 0.001 ?c)) (c+ (fluid ?b ?c) (fluid 0.001 ?c)))"
              if concentration_valid("?a")),
@@ -207,7 +216,11 @@ impl CostFunction<MixLang> for SillyCostFn {
                         .map(|input| (input.clone() - concentration.clone()).wrapped.abs())
                         .min();
 
-                    closest_val.unwrap() as f64
+                    if concentration > &Concentration::from(0.5) {
+                        closest_val.unwrap() as f64 + 1.0
+                    } else {
+                        closest_val.unwrap() as f64
+                    }
                 }
             }
             MixLang::Vol(_) => 0.0,
@@ -242,13 +255,21 @@ pub fn saturate(
         .cloned()
         .collect::<HashSet<_>>();
 
+    let egraph = runner.egraph;
+    let input_space = input_space.iter().map(|a| a).cloned().collect();
+    let mut trial_extractor = GreedyDAGExtractor::new(egraph, input_space, target_concentration);
+    let (best_expr, cost) = trial_extractor.extract_best(runner.roots[0]).unwrap();
+
+    /*
     let extractor = Extractor::new(
         &runner.egraph,
         SillyCostFn::new(input_space, target_concentration),
+        let (cost, best_expr) = extractor.find_best(runner.roots[0]);
     );
+    */
 
-    let (cost, best_expr) = extractor.find_best(runner.roots[0]);
     let sequence = Sequence { cost, best_expr };
+
     Ok(sequence)
 }
 

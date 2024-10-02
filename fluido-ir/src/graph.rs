@@ -4,6 +4,7 @@ use petgraph::graph::{DiGraph, NodeIndex};
 pub struct Graph {
     graph: DiGraph<Expr, ()>,
     root: Option<NodeIndex>,
+    epsilon: f64,
 }
 
 impl AsRef<DiGraph<Expr, ()>> for Graph {
@@ -13,10 +14,11 @@ impl AsRef<DiGraph<Expr, ()>> for Graph {
 }
 
 impl Graph {
-    fn new() -> Self {
+    fn new(epsilon: f64) -> Self {
         Self {
             graph: DiGraph::new(),
             root: None,
+            epsilon,
         }
     }
 
@@ -62,6 +64,8 @@ impl Graph {
             )
         )
     }
+
+    pub fn normalize_graph() {}
 }
 
 impl From<&Expr> for Graph {

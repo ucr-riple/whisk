@@ -6,4 +6,6 @@ edition = "2021"
 [dependencies]
 anyhow = { workspace  = true }
 egg = { workspace = true }
+rustc-hash = "1.1.0"
 fluido-types = { path = "../fluido-types/" }
+indexmap = "2.5.0"

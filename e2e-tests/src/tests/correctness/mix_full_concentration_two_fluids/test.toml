@@ -1,0 +1,18 @@
+type = "should-extract" 
+#type = "should-include" # the result should be included in the e-graph for the test to pass.
+time-limit = 5
+
+[metadata]
+name = "mix_full_concentration_two_fluids"
+
+[setup.input]
+fluid-a = { concentration = "0.04", volume = "1" }
+fluid-b = { concentration = "0.0", volume = "1" }
+
+[setup.target]
+fluid-res = { concentration = "0.01", volume = "3" }
+
+[expected]
+mixer-sequence = "(mix (fluid 0.04 1.0) (fluid 0.0 3.0))"
+# max-storage-units = X
+# max-waste-droplets = X
