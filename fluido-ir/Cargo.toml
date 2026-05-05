@@ -7,7 +7,7 @@ edition = "2021"
 fluido-generation= { path = "../fluido-generation/" }
 fluido-types = { path = "../fluido-types/" }
 petgraph = { workspace = true }
-z3 = { version = "0.12", features = ["static-link-z3"] }
+z3 = "0.12"
 
 [dev-dependencies]
 fluido-parse = { path = "../fluido-parse/" }

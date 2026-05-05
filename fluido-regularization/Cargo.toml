@@ -1,0 +1,9 @@
+[package]
+name = "fluido-regularization"
+version = "0.0.0"
+edition = "2021"
+
+[dependencies]
+fluido-types = { path = "../fluido-types" }
+nom = "7.1"
+petgraph = { workspace = true }

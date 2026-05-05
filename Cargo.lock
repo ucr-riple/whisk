@@ -232,15 +232,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "98cc8fbded0c607b7ba9dd60cd98df59af97e84d24e49c8557331cfc26d301ce"
 
 [[package]]
-name = "cmake"
-version = "0.1.50"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a31c789563b815f77f4250caee12365734369f942439b7defd71e18a48197130"
-dependencies = [
- "cc",
-]
-
-[[package]]
 name = "colorchoice"
 version = "1.0.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -382,9 +373,11 @@ dependencies = [
 name = "fluido-core"
 version = "0.0.0"
 dependencies = [
+ "egg",
  "fluido-generation",
  "fluido-ir",
  "fluido-parse",
+ "fluido-regularization",
  "fluido-types",
  "thiserror",
 ]
@@ -417,6 +410,15 @@ dependencies = [
  "fluido-types",
  "pest",
  "pest_derive",
+ "petgraph",
+]
+
+[[package]]
+name = "fluido-regularization"
+version = "0.0.0"
+dependencies = [
+ "fluido-types",
+ "nom",
  "petgraph",
 ]
 
@@ -1267,5 +1269,4 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d7cf70fdbc0de3f42b404f49b0d4686a82562254ea29ff0a155eef2f5430f4b0"
 dependencies = [
  "bindgen",
- "cmake",
 ]

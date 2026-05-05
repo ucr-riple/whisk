@@ -1,5 +1,6 @@
 use egg::{rewrite as rw, *};
 use fluido_types::{
+    cost::CostConfig,
     error::MixerGenerationError,
     fluid::{Concentration, Fluid, LimitedFloat, Volume},
 };
@@ -187,6 +188,7 @@ pub struct OpCost<'a> {
     target: Concentration,
     input_space: HashSet<Concentration>,
     egraph: &'a EGraph<MixLang, ArithmeticAnalysis>,
+    cost_config: CostConfig,
 }
 
 impl<'a> OpCost<'a> {
@@ -194,11 +196,13 @@ impl<'a> OpCost<'a> {
         target: Concentration,
         input_space: HashSet<Concentration>,
         egraph: &'a EGraph<MixLang, ArithmeticAnalysis>,
+        cost_config: CostConfig,
     ) -> Self {
         Self {
             target,
             input_space,
             egraph,
+            cost_config,
         }
     }
 
@@ -237,7 +241,7 @@ impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
             MixLang::Sub(_) => 100.0,
             MixLang::Div(_) => 100.0,
             MixLang::Mult(_) => 100.0,
-            MixLang::Mix(_) => 1.0,
+            MixLang::Mix(_) => self.cost_config.mixing_unit_cost,
             MixLang::Fluid(fl) => {
                 let conc_id = fl[0];
                 let vol_id = fl[1];
@@ -249,7 +253,7 @@ impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
                     let fluid = Fluid::new(conc, vol);
                     let concentration = fluid.concentration();
                     if self.is_direct_fluid_available(&fluid) {
-                        0.0
+                        self.cost_config.reactant_cost
                     } else if self.target == *concentration {
                         f64::MAX
                     } else {
@@ -444,6 +448,20 @@ pub fn saturate(
     time_limit: u64,
     input_space: &[Fluid],
 ) -> Result<Sequence, MixerGenerationError> {
+    saturate_with_cost(
+        target_concentration,
+        time_limit,
+        input_space,
+        CostConfig::default(),
+    )
+}
+
+pub fn saturate_with_cost(
+    target_concentration: Concentration,
+    time_limit: u64,
+    input_space: &[Fluid],
+    cost_config: CostConfig,
+) -> Result<Sequence, MixerGenerationError> {
     let mut initial_egraph = EGraph::new(ArithmeticAnalysis);
     let target_node = format!("(fluid {} {})", target_concentration, f64::MAX)
         .parse::<RecExpr<MixLang>>()
@@ -468,7 +486,7 @@ pub fn saturate(
 
     let extractor = Extractor::new(
         &runner.egraph,
-        OpCost::new(target_concentration, input_space, &runner.egraph),
+        OpCost::new(target_concentration, input_space, &runner.egraph, cost_config),
     );
 
     let (cost, best_expr) = extractor.find_best(target);
