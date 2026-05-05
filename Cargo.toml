@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["fluido-generation", "fluido", "fluido-parse", "fluido-ir", "fluido-core", "fluido-types", "e2e-tests"]
+members = ["fluido-generation", "fluido", "fluido-parse", "fluido-ir", "fluido-core", "fluido-types", "fluido-regularization", "e2e-tests"]
 
 [workspace.dependencies]
 anyhow = "1.0.79"

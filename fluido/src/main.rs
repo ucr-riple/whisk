@@ -3,6 +3,7 @@ mod cmd;
 use clap::Parser;
 use cmd::Args;
 use fluido_core::{Config, LogConfig, MixerGenerationConfig, MixerGenerator};
+use fluido_types::cost::CostConfig;
 use fluido_types::fluid::{Concentration, Fluid};
 
 fn main() -> anyhow::Result<()> {
@@ -53,7 +54,12 @@ impl From<Args> for Config {
             value.show_liveness,
             value.show_interference,
         );
+        let cost_config = CostConfig::new(
+            value.mixing_unit_cost,
+            value.reactant_cost,
+            value.storage_unit_cost,
+        );
 
-        Config::new(mixer_generation_config, logging_config)
+        Config::new(mixer_generation_config, logging_config, cost_config)
     }
 }

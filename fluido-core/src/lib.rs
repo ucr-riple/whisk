@@ -9,6 +9,7 @@ use fluido_ir::{
 };
 use fluido_parse::parser::Parse;
 use fluido_types::{
+    cost::CostConfig,
     error::{
         FluidoError, IRGenerationError, InterefenceGraphGenerationError, MixerGenerationError,
     },
@@ -44,13 +45,15 @@ impl MixerDesign {
 pub struct Config {
     generation: MixerGenerationConfig,
     logging: LogConfig,
+    cost: CostConfig,
 }
 
 impl Config {
-    pub fn new(generation: MixerGenerationConfig, logging: LogConfig) -> Self {
+    pub fn new(generation: MixerGenerationConfig, logging: LogConfig, cost: CostConfig) -> Self {
         Self {
             generation,
             logging,
+            cost,
         }
     }
 }
@@ -118,12 +121,16 @@ fn generate_mixer_sequence(
     input_space: &[Fluid],
     time_limit: u64,
     mixer_generator: MixerGenerator,
+    cost_config: CostConfig,
 ) -> Result<Sequence, MixerGenerationError> {
     match mixer_generator {
         MixerGenerator::EqualitySaturation => {
-            let generated_mixer_sequence =
-                fluido_generation::saturate(target_concentration, time_limit, input_space)?;
-            Ok(generated_mixer_sequence)
+            fluido_generation::saturate_with_cost(
+                target_concentration,
+                time_limit,
+                input_space,
+                cost_config,
+            )
         }
     }
 }
@@ -179,14 +186,16 @@ pub fn search_mixer_design(
         input_space,
         time_limit,
         mixer_generator,
+        config.cost,
     )?;
 
     let expr_str = format!("{}", mixer_sequence.best_expr);
     let cost = mixer_sequence.cost;
 
     let graph = generate_graph(mixer_sequence)?;
+    let mixer_graph_dot = graph.dot();
     if config.logging.show_mixer_graph {
-        println!("{}", graph.dot());
+        println!("{mixer_graph_dot}");
     }
 
     let mut ir_builder = IRBuilder::default();
@@ -204,10 +213,67 @@ pub fn search_mixer_design(
 
     let min_needed_color = interference_graph.find_min_color_count();
 
+    if config.logging.show_mixer_graph {
+        let regularized_dot = fluido_regularization::regularize_dot_with_config(
+            &mixer_graph_dot,
+            fluido_regularization::RegularizationConfig {
+                cost_params: config.cost,
+                ..Default::default()
+            },
+        )
+        .map_err(|e| IRGenerationError::ParseError(e.to_string()))?;
+        println!("{regularized_dot}");
+    }
+
     let mixer_design = MixerDesign {
         mixer_expr: expr_str,
         cost,
         storage_units_needed: min_needed_color,
     };
     Ok(mixer_design)
+}
+
+#[cfg(test)]
+mod tests {
+    use egg::RecExpr;
+    use fluido_generation::{MixLang, Sequence};
+
+    use super::*;
+
+    #[test]
+    fn synthetic_best_term_graph_dot_flows_into_regularization() {
+        let zero = "(fluid 0.0 1.0)";
+        let one = "(fluid 1.0 1.0)";
+        let reusable_mix = format!("(mix {zero} {one})");
+        let n21 = reusable_mix.clone();
+        let n14 = format!("(mix {zero} {n21})");
+        let n12 = format!("(mix {zero} {n14})");
+        let n10 = format!("(mix {zero} {n12})");
+        let n8 = format!("(mix {zero} {n10})");
+        let n16 = reusable_mix.clone();
+        let n7 = format!("(mix {n8} {n16})");
+        let n5 = format!("(mix {zero} {n7})");
+        let n24 = reusable_mix.clone();
+        let n4 = format!("(mix {n5} {n24})");
+        let n26 = reusable_mix.clone();
+        let n3 = format!("(mix {n4} {n26})");
+        let n28 = reusable_mix.clone();
+        let n2 = format!("(mix {n3} {n28})");
+        let n32 = format!("(mix {one} {zero})");
+        let n1 = format!("(mix {n2} {n32})");
+        let best_term = format!("(mix {n1} {one})");
+        let sequence = Sequence {
+            cost: 0.0,
+            best_expr: best_term.parse::<RecExpr<MixLang>>().unwrap(),
+        };
+
+        let graph = generate_graph(sequence).unwrap();
+        let graph_dot = graph.dot();
+        let regularized_dot = fluido_regularization::regularize_dot(&graph_dot).unwrap();
+
+        assert!(graph_dot.contains("label = mix"));
+        assert!(regularized_dot.contains("label = \"mix\""));
+        assert!(regularized_dot.contains("label = \"(0,1)\""));
+        assert!(regularized_dot.contains("label = \"(1,1)\""));
+    }
 }

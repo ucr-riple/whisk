@@ -7,5 +7,9 @@ edition = "2021"
 fluido-generation = { path = "../fluido-generation/" }
 fluido-ir = { path = "../fluido-ir" }
 fluido-parse = { path = "../fluido-parse" }
+fluido-regularization = { path = "../fluido-regularization" }
 fluido-types = { path = "../fluido-types" }
 thiserror = { workspace = true }
+
+[dev-dependencies]
+egg = { workspace = true }
