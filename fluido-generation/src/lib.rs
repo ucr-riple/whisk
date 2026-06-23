@@ -81,7 +81,14 @@ impl Analysis<MixLang> for ArithmeticAnalysis {
                     let fluid_a = Fluid::new(fluid_a_conc.clone(), fluid_a_vol.clone());
                     let fluid_b = Fluid::new(fluid_b_conc.clone(), fluid_b_vol.clone());
 
+                    // Every mix is strictly 1 unit : 1 unit, so the result is just the average
+                    // concentration. Volume carries no information; pin it to 1.0 so the e-graph
+                    // never grows a volume dimension. That dimension (dozens of halved-volume
+                    // copies of the whole concentration space) was the main saturation blowup and
+                    // it starved the concentration search before it could reach the inputs.
                     let mixed_fluid = fluid_a.mix(&fluid_b);
+                    let mixed_fluid =
+                        Fluid::new(mixed_fluid.concentration().clone(), Volume::from(1.0));
                     ArithmeticAnalysisPayload::Fluid(mixed_fluid)
                 } else {
                     ArithmeticAnalysisPayload::None
@@ -172,31 +179,40 @@ impl Analysis<MixLang> for ArithmeticAnalysis {
     }
 
     fn modify(egraph: &mut EGraph<MixLang, Self>, id: Id) {
-        if let ArithmeticAnalysisPayload::Fluid(fl) = egraph[id].data.clone() {
-            let concentration = fl.concentration();
-            let concentration_node = egraph.add(MixLang::LimitedFloat(concentration.clone()));
-            let volume = fl.unit_volume();
-            let volume_node = egraph.add(MixLang::LimitedFloat(volume.clone()));
-            let added = egraph.add(MixLang::Fluid([concentration_node, volume_node]));
-            egraph.union(id, added);
+        match egraph[id].data.clone() {
+            ArithmeticAnalysisPayload::Fluid(fl) => {
+                let concentration = fl.concentration();
+                let concentration_node = egraph.add(MixLang::LimitedFloat(concentration.clone()));
+                let volume = fl.unit_volume();
+                let volume_node = egraph.add(MixLang::LimitedFloat(volume.clone()));
+                let added = egraph.add(MixLang::Fluid([concentration_node, volume_node]));
+                egraph.union(id, added);
+            }
+            // Constant-fold arithmetic: union any concentration-valued eclass with its literal.
+            // Without this, the `diff` nudge rules build unbounded `(+ (+ ... 0.01) 0.01)` chains
+            // that all evaluate to the same value but stay distinct enodes, so the e-graph never
+            // saturates. Folding them collapses every concentration to a single eclass, bounding
+            // the search by the (finite) concentration grid.
+            ArithmeticAnalysisPayload::LimitedFloat(lf) => {
+                let lit = egraph.add(MixLang::LimitedFloat(lf));
+                egraph.union(id, lit);
+            }
+            ArithmeticAnalysisPayload::None => {}
         }
     }
 }
 
 pub struct OpCost<'a> {
-    target: Concentration,
     input_space: HashSet<Concentration>,
     egraph: &'a EGraph<MixLang, ArithmeticAnalysis>,
 }
 
 impl<'a> OpCost<'a> {
     pub(crate) fn new(
-        target: Concentration,
         input_space: HashSet<Concentration>,
         egraph: &'a EGraph<MixLang, ArithmeticAnalysis>,
     ) -> Self {
         Self {
-            target,
             input_space,
             egraph,
         }
@@ -208,19 +224,6 @@ impl<'a> OpCost<'a> {
 
     fn is_direct_fluid_available(&self, fluid: &Fluid) -> bool {
         self.is_fluid_in_input_space(fluid)
-    }
-
-    fn proximity_cost(&self, conc: &Concentration) -> f64 {
-        let mut min = 1.0;
-        for val in self.input_space.iter() {
-            let diff = conc.clone() - val.clone();
-            let diff: f64 = diff.into();
-            let diff = diff.abs();
-            if diff < min {
-                min = diff;
-            }
-        }
-        min
     }
 }
 
@@ -247,13 +250,16 @@ impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
                     self.egraph[vol_id].data.clone().expect_limited_float(),
                 ) {
                     let fluid = Fluid::new(conc, vol);
-                    let concentration = fluid.concentration();
+                    // A mixer may only bottom out at concentrations we actually have on hand
+                    // (the input space). Any other leaf concentration is physically unavailable,
+                    // so make it effectively infinite: extraction will never "buy" a non-input
+                    // fluid, and if no valid decomposition exists the best cost stays infinite,
+                    // which `saturate` turns into a hard `NoValidMixerFound` error instead of a
+                    // silently-wrong graph.
                     if self.is_direct_fluid_available(&fluid) {
                         0.0
-                    } else if self.target == *concentration {
-                        f64::MAX
                     } else {
-                        self.proximity_cost(concentration) * (1.0 / Concentration::EPSILON)
+                        f64::MAX
                     }
                 } else {
                     1000.0
@@ -266,9 +272,19 @@ impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
 
 fn generate_rewrite_rules() -> Vec<Rewrite<MixLang, ArithmeticAnalysis>> {
     vec![
+        // 1 unit : 1 unit mixing, so expansion keeps the (inert) volume and just splits a fluid
+        // into a mix of two identical fluids. No volume division and no precision guard are needed
+        // anymore: the result is the same concentration, so the analysis unions it straight back
+        // into this eclass and saturation stays bounded by the (finite) concentration grid.
         rw!("expand-fluid-to-mix";
-            "(fluid ?a ?b)" => "(mix (fluid ?a (/ ?b 2.0)) (fluid ?a (/ ?b 2.0)))"
-            if (volume_valid("?b"))),
+            "(fluid ?a ?b)" => "(mix (fluid ?a ?b) (fluid ?a ?b))"),
+        // Finest possible step: 1/256, the grid unit when EPSILON = 1/256. The coarse 0.01/0.1
+        // steps can't walk a concentration the last hop onto exactly 0.0 or 1.0 near the edges,
+        // which left boundary targets (e.g. 1/256, 2/256) unreachable. This unit step closes that
+        // gap so every k/256 is reachable.
+        rw!("diff-mixers-l-unit";
+            "(mix (fluid ?a ?b) (fluid ?c ?b))" => "(mix (fluid (+ ?a 0.00390625) ?b) (fluid (- ?c 0.00390625) ?b))"
+        if concentration_valid("?a", Op::Add, "?c", Op::Remove, 0.00390625)),
         rw!("diff-mixers-l-0.01";
             "(mix (fluid ?a ?b) (fluid ?c ?b))" => "(mix (fluid (+ ?a 0.01) ?b) (fluid (- ?c 0.01) ?b))"
         if concentration_valid("?a", Op::Add, "?c", Op::Remove, 0.01)),
@@ -277,58 +293,7 @@ fn generate_rewrite_rules() -> Vec<Rewrite<MixLang, ArithmeticAnalysis>> {
             if concentration_valid("?a", Op::Add, "?c", Op::Remove, 0.1)),
         rw!("mixer-assoc";
             "(mix (fluid ?a ?b) (fluid ?c ?d))" => "(mix (fluid ?c ?d) (fluid ?a ?b))"),
-        rw!("mixer-compress-with-0";
-            "(mix (mix (fluid ?a ?b) (fluid 0.0 ?b)) (fluid 0.0 ?c))" => "(mix (fluid ?a (/ ?b 2.0)) (fluid 0.0 (* 3.0 (/ ?b 2.0))))"
-        if volume_multiple("?b", "?c", 0.5)),
     ]
-}
-
-fn volume_multiple(
-    vol_a: &'static str,
-    vol_b: &'static str,
-    multiple: f64,
-) -> impl Fn(&mut EGraph<MixLang, ArithmeticAnalysis>, Id, &Subst) -> bool {
-    let var_vol_a: Var = vol_a.parse().unwrap();
-    let var_vol_b: Var = vol_b.parse().unwrap();
-    move |egraph, _, subst| {
-        let vol_a = subst[var_vol_a];
-        let vol_node_a = &egraph[vol_a];
-        let vol_a = vol_node_a.data.clone().expect_limited_float().unwrap();
-        let vol_a_float: f64 = vol_a.clone().into();
-
-        let vol_b = subst[var_vol_b];
-        let vol_node_b = &egraph[vol_b];
-        let vol_b = vol_node_b.data.clone().expect_limited_float().unwrap();
-        let vol_b_float: f64 = vol_b.clone().into();
-
-        let div = vol_a_float / vol_b_float;
-        div == multiple
-    }
-}
-
-fn volume_valid(
-    vol: &'static str,
-) -> impl Fn(&mut EGraph<MixLang, ArithmeticAnalysis>, Id, &Subst) -> bool {
-    let var_vol: Var = vol.parse().unwrap();
-    move |egraph, _, subst| {
-        let vol = subst[var_vol];
-        let vol_node = &egraph[vol];
-        let vol = vol_node.data.clone().expect_limited_float().unwrap();
-        let vol_float: f64 = vol.clone().into();
-        let two = Volume::from(2.0);
-        let res = vol / two;
-        let res: f64 = res.into();
-
-        let res_float = vol_float / 2.0;
-
-        // if division starts to loose precision, we want to stop dividing
-        let precision_preserved = res == res_float;
-
-        // Physically we know that a volume is positive.
-        let volume_is_positive = res > 0.0;
-
-        volume_is_positive && precision_preserved
-    }
 }
 
 enum Op {
@@ -445,7 +410,9 @@ pub fn saturate(
     input_space: &[Fluid],
 ) -> Result<Sequence, MixerGenerationError> {
     let mut initial_egraph = EGraph::new(ArithmeticAnalysis);
-    let target_node = format!("(fluid {} {})", target_concentration, f64::MAX)
+    // Volume is inert (all mixing is 1:1), so the starting volume is just a constant 1.0 and is
+    // never divided. This is what keeps the e-graph free of a volume dimension.
+    let target_node = format!("(fluid {} 1.0)", target_concentration)
         .parse::<RecExpr<MixLang>>()
         .map_err(|_| MixerGenerationError::FailedToParseTarget(target_concentration.clone()))?;
 
@@ -457,21 +424,38 @@ pub fn saturate(
         .cloned()
         .collect::<HashSet<_>>();
 
+    // Limits default to "effectively unlimited" so production runs are bounded only by
+    // `time_limit`. For reproducing/iterating on bugs these can be capped via env vars so a
+    // run finishes quickly and with bounded memory (saturation is otherwise multi-GB):
+    //   FLUIDO_NODE_LIMIT, FLUIDO_ITER_LIMIT, FLUIDO_TIME_LIMIT (seconds, overrides arg).
+    let node_limit = env_usize("FLUIDO_NODE_LIMIT").unwrap_or(10000000000000000);
+    let iter_limit = env_usize("FLUIDO_ITER_LIMIT").unwrap_or(100000);
+    let time_limit = env_usize("FLUIDO_TIME_LIMIT")
+        .map(|v| v as u64)
+        .unwrap_or(time_limit);
+
     let runner: Runner<MixLang, ArithmeticAnalysis, ()> = Runner::new(ArithmeticAnalysis)
         .with_egraph(initial_egraph)
-        .with_node_limit(10000000000000000)
-        .with_iter_limit(100000)
+        .with_node_limit(node_limit)
+        .with_iter_limit(iter_limit)
         .with_time_limit(Duration::from_secs(time_limit))
         .run(&generate_rewrite_rules());
 
     runner.print_report();
 
-    let extractor = Extractor::new(
-        &runner.egraph,
-        OpCost::new(target_concentration, input_space, &runner.egraph),
-    );
+    let extractor = Extractor::new(&runner.egraph, OpCost::new(input_space, &runner.egraph));
 
     let (cost, best_expr) = extractor.find_best(target);
+
+    // Out-of-input leaves cost `f64::MAX`, so any non-finite / saturated cost means every
+    // extracted candidate had to rely on a concentration we don't actually have. That is an
+    // unreachable target, not a usable mixer, so fail loudly instead of returning garbage.
+    if !cost.is_finite() || cost >= f64::MAX {
+        return Err(MixerGenerationError::NoValidMixerFound(
+            target_concentration,
+        ));
+    }
+
     let best_expr_normalized_str = normalize_expr_by_min_volume(&best_expr);
     let best_expr_normalized = best_expr_normalized_str
         .parse::<RecExpr<MixLang>>()
@@ -488,4 +472,26 @@ pub fn saturate(
 pub struct Sequence {
     pub cost: f64,
     pub best_expr: RecExpr<MixLang>,
+}
+
+fn env_usize(key: &str) -> Option<usize> {
+    std::env::var(key).ok().and_then(|v| v.parse().ok())
+}
+
+/// Collect the concentrations of every `fluid` leaf used in `expr`.
+///
+/// "Leaf" here means a `(fluid <conc> <vol>)` node whose concentration is a literal. A correct
+/// mixer should only bottom out at concentrations present in the input space; any other
+/// concentration in this list is the symptom of the off-grid/proximity bug.
+pub fn leaf_concentrations(expr: &RecExpr<MixLang>) -> Vec<LimitedFloat> {
+    expr.as_ref()
+        .iter()
+        .filter_map(|node| match node {
+            MixLang::Fluid(fluid) => match &expr[fluid[0]] {
+                MixLang::LimitedFloat(conc) => Some(conc.clone()),
+                _ => None,
+            },
+            _ => None,
+        })
+        .collect()
 }

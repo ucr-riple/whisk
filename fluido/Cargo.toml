@@ -4,7 +4,12 @@ version = "0.0.0"
 edition = "2021"
 
 [dependencies]
-anyhow = { workspace = true } 
+anyhow = { workspace = true }
 clap = { workspace = true, features = ["derive"] }
 fluido-core = { path = "../fluido-core/" }
 fluido-types = { path = "../fluido-types/" }
+
+[features]
+default = []
+# Enable z3-based storage-unit allocation (needs cmake/z3). Default build is generation/IR only.
+regalloc = ["fluido-core/regalloc"]

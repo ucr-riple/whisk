@@ -9,3 +9,9 @@ fluido-ir = { path = "../fluido-ir" }
 fluido-parse = { path = "../fluido-parse" }
 fluido-types = { path = "../fluido-types" }
 thiserror = { workspace = true }
+
+[features]
+default = []
+# Compute the minimum number of storage units via z3 graph coloring. Off by default so the
+# generation/IR pipeline runs without z3/cmake.
+regalloc = ["fluido-ir/regalloc"]

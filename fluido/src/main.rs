@@ -33,10 +33,12 @@ fn handle_args(args: Args) -> anyhow::Result<()> {
 
     println!("best expr: {}", mixer_design.mixer_expr());
     println!("cost: {}", mixer_design.cost());
-    println!(
-        "need at least {} storage units.",
-        mixer_design.storage_units_needed()
-    );
+    match mixer_design.storage_units_needed() {
+        Some(units) => println!("need at least {} storage units.", units),
+        None => println!(
+            "storage-unit allocation skipped (rebuild with `--features regalloc` to enable z3)."
+        ),
+    }
 
     Ok(())
 }

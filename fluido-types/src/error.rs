@@ -7,6 +7,8 @@ pub enum MixerGenerationError {
     SaturationError(String),
     #[error("Failed to parse target concentration (`{0}`) as a node.")]
     FailedToParseTarget(Concentration),
+    #[error("No valid mixer found for target `{0}`: every extracted candidate relied on a concentration outside the input space. The target may be unreachable from the given inputs at the current EPSILON/step granularity.")]
+    NoValidMixerFound(Concentration),
 }
 
 #[derive(Error, Debug)]

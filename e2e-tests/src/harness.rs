@@ -47,8 +47,8 @@ pub async fn run_saturation(
             result &= *mixer_sequence == test_design;
         }
         if let Some(storage_units) = expected.storage_units {
-            let test_storage_units = mixer_design.storage_units_needed();
-            result &= storage_units == test_storage_units;
+            // `storage_units_needed()` is `None` unless built with the `regalloc` feature.
+            result &= mixer_design.storage_units_needed() == Some(storage_units);
         }
 
         anyhow::Ok(result)

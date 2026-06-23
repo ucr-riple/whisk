@@ -1,17 +1,17 @@
 use fluido_generation::Sequence;
+use fluido_ir::{graph::Graph, ir_builder::IRBuilder};
+#[cfg(feature = "regalloc")]
 use fluido_ir::{
     analysis::liveness::LivenessAnalysis,
-    graph::Graph,
     ir::IROp,
-    ir_builder::IRBuilder,
     pass_manager::IRPassManager,
     regalloc::interference_graph::{InterferenceGraph, InterferenceGraphBuilder},
 };
 use fluido_parse::parser::Parse;
+#[cfg(feature = "regalloc")]
+use fluido_types::error::InterefenceGraphGenerationError;
 use fluido_types::{
-    error::{
-        FluidoError, IRGenerationError, InterefenceGraphGenerationError, MixerGenerationError,
-    },
+    error::{FluidoError, IRGenerationError, MixerGenerationError},
     expr::Expr,
     fluid::{Concentration, Fluid},
 };
@@ -20,7 +20,9 @@ use fluido_types::{
 pub struct MixerDesign {
     mixer_expr: String,
     cost: f64,
-    storage_units_needed: u64,
+    /// Minimum storage units needed, computed via z3 graph coloring. `None` when the crate is
+    /// built without the `regalloc` feature (the default), i.e. generation/IR only.
+    storage_units_needed: Option<u64>,
 }
 
 impl MixerDesign {
@@ -32,7 +34,7 @@ impl MixerDesign {
         self.cost
     }
 
-    pub fn storage_units_needed(&self) -> u64 {
+    pub fn storage_units_needed(&self) -> Option<u64> {
         self.storage_units_needed
     }
 }
@@ -137,6 +139,7 @@ fn generate_graph(sequence: Sequence) -> Result<Graph, IRGenerationError> {
 }
 
 /// Generates interference graph from flat ir.
+#[cfg(feature = "regalloc")]
 fn generate_interference_graph(
     ir_ops: Vec<IROp>,
     show_liveness: bool,
@@ -197,17 +200,24 @@ pub fn search_mixer_design(
         }
     }
 
-    let interference_graph = generate_interference_graph(ir_ops, config.logging.show_liveness)?;
-    if config.logging.show_interference_graph {
-        println!("{}", interference_graph.dot());
-    }
-
-    let min_needed_color = interference_graph.find_min_color_count();
+    // Everything past here (interference graph + storage-unit coloring) needs z3, so it only runs
+    // when built with the `regalloc` feature. The default build stops at generation/IR.
+    #[cfg(feature = "regalloc")]
+    let storage_units_needed = {
+        let interference_graph =
+            generate_interference_graph(ir_ops, config.logging.show_liveness)?;
+        if config.logging.show_interference_graph {
+            println!("{}", interference_graph.dot());
+        }
+        Some(interference_graph.find_min_color_count())
+    };
+    #[cfg(not(feature = "regalloc"))]
+    let storage_units_needed = None;
 
     let mixer_design = MixerDesign {
         mixer_expr: expr_str,
         cost,
-        storage_units_needed: min_needed_color,
+        storage_units_needed,
     };
     Ok(mixer_design)
 }

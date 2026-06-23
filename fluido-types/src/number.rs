@@ -80,7 +80,7 @@ impl LimitedFloat {
         self.wrapped >= 0 && self.wrapped as f64 <= 1.0f64 / Self::EPSILON
     }
 
-    pub const EPSILON: f64 = 0.0001;
+    pub const EPSILON: f64 = 1.0 / 256.0;
 }
 
 impl Sub for LimitedFloat {
