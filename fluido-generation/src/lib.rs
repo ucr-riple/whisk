@@ -5,6 +5,10 @@ use fluido_types::{
 };
 use std::{collections::HashSet, time::Duration};
 
+// Experimental ILP (COIN-CBC) extractor path; see `ilp::extract_best`.
+#[cfg(feature = "ilp-cbc")]
+mod ilp;
+
 define_language! {
     pub enum MixLang {
         LimitedFloat(LimitedFloat),
@@ -227,14 +231,12 @@ impl<'a> OpCost<'a> {
     }
 }
 
-impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
-    type Cost = f64;
-
-    fn cost<C>(&mut self, enode: &MixLang, mut costs: C) -> Self::Cost
-    where
-        C: FnMut(Id) -> Self::Cost,
-    {
-        let base_cost = match enode {
+impl<'a> OpCost<'a> {
+    /// Cost of a single enode, *not* including its children. This is the per-node weight the
+    /// egg tree extractor folds over the term, and also exactly what the ILP DAG extractor needs
+    /// as each node's objective coefficient. Kept in one place so both extractors agree.
+    pub(crate) fn base_cost(&self, enode: &MixLang) -> f64 {
+        match enode {
             MixLang::LimitedFloat(_) => 0.0,
             MixLang::Add(_) => 100.0,
             MixLang::Sub(_) => 100.0,
@@ -265,8 +267,18 @@ impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
                     1000.0
                 }
             }
-        };
-        enode.fold(base_cost, |sum, id| sum + costs(id))
+        }
+    }
+}
+
+impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
+    type Cost = f64;
+
+    fn cost<C>(&mut self, enode: &MixLang, mut costs: C) -> Self::Cost
+    where
+        C: FnMut(Id) -> Self::Cost,
+    {
+        enode.fold(self.base_cost(enode), |sum, id| sum + costs(id))
     }
 }
 
@@ -403,12 +415,20 @@ fn normalize_expr_by_min_volume(expr: &RecExpr<MixLang>) -> String {
     format_node(expr, Id::from(root_id), min_volume)
 }
 
-/// Saturate to find out an optimized sequence according to the cost function.
-pub fn saturate(
-    target_concentration: Concentration,
+/// Build and saturate the e-graph for a target, returning the runner, the target e-class id, and
+/// the input-space concentration set. Shared by [`saturate`] and [`compare_extractors`].
+fn build_saturated(
+    target_concentration: &Concentration,
     time_limit: u64,
     input_space: &[Fluid],
-) -> Result<Sequence, MixerGenerationError> {
+) -> Result<
+    (
+        Runner<MixLang, ArithmeticAnalysis, ()>,
+        Id,
+        HashSet<Concentration>,
+    ),
+    MixerGenerationError,
+> {
     let mut initial_egraph = EGraph::new(ArithmeticAnalysis);
     // Volume is inert (all mixing is 1:1), so the starting volume is just a constant 1.0 and is
     // never divided. This is what keeps the e-graph free of a volume dimension.
@@ -441,19 +461,99 @@ pub fn saturate(
         .with_time_limit(Duration::from_secs(time_limit))
         .run(&generate_rewrite_rules());
 
+    Ok((runner, target, input_space))
+}
+
+/// Saturate to find out an optimized sequence according to the cost function.
+pub fn saturate(
+    target_concentration: Concentration,
+    time_limit: u64,
+    input_space: &[Fluid],
+) -> Result<Sequence, MixerGenerationError> {
+    let (runner, target, input_space) =
+        build_saturated(&target_concentration, time_limit, input_space)?;
+
     runner.print_report();
 
+    // Experimental extractor swap: `FLUIDO_EXTRACTOR=ilp` routes extraction through
+    // extraction-gym's COIN-CBC ILP DAG extractor instead of egg's native tree extractor. Only
+    // available when built with `--features ilp-cbc`; otherwise we always use egg's extractor.
+    #[cfg(feature = "ilp-cbc")]
+    if std::env::var("FLUIDO_EXTRACTOR").as_deref() == Ok("ilp") {
+        let res = ilp::extract_best(&runner.egraph, target, input_space.clone(), ilp_timeout())
+            .ok_or_else(|| MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?;
+        return finalize(res.cost, res.expr, target_concentration);
+    }
+
     let extractor = Extractor::new(&runner.egraph, OpCost::new(input_space, &runner.egraph));
-
     let (cost, best_expr) = extractor.find_best(target);
+    finalize(cost, best_expr, target_concentration)
+}
 
+/// Solver time budget (seconds) for the ILP extractor, from `FLUIDO_ILP_TIMEOUT` (default: no cap).
+#[cfg(feature = "ilp-cbc")]
+fn ilp_timeout() -> u32 {
+    std::env::var("FLUIDO_ILP_TIMEOUT")
+        .ok()
+        .and_then(|v| v.parse().ok())
+        .unwrap_or(u32::MAX)
+}
+
+/// Side-by-side extraction of a single saturated e-graph with both the egg tree extractor and the
+/// ILP DAG extractor. Used by the `ilp_bench` example to compare the two across many targets.
+#[cfg(feature = "ilp-cbc")]
+pub struct Comparison {
+    pub egraph_nodes: usize,
+    pub egraph_classes: usize,
+    /// egg tree-extractor cost (`f64::MAX`/non-finite ⇒ unreachable target).
+    pub egg_cost: f64,
+    /// ILP DAG-extractor cost; `None` ⇒ no usable solution found (unreachable or no incumbent).
+    pub ilp_cost: Option<f64>,
+    /// Whether the ILP solve was proven optimal (vs. a best-found incumbent on timeout).
+    pub ilp_optimal: bool,
+    /// Wall-clock seconds spent in the ILP solve.
+    pub ilp_secs: f64,
+}
+
+/// Saturate once for `target_concentration`, then extract with both extractors and report their
+/// costs. `ilp_timeout_secs` caps the CBC solve (best-found incumbent is returned on timeout).
+#[cfg(feature = "ilp-cbc")]
+pub fn compare_extractors(
+    target_concentration: Concentration,
+    time_limit: u64,
+    input_space: &[Fluid],
+    ilp_timeout_secs: u32,
+) -> Result<Comparison, MixerGenerationError> {
+    let (runner, target, input_set) =
+        build_saturated(&target_concentration, time_limit, input_space)?;
+
+    let egg_extractor = Extractor::new(&runner.egraph, OpCost::new(input_set.clone(), &runner.egraph));
+    let (egg_cost, _) = egg_extractor.find_best(target);
+
+    let ilp = ilp::extract_best(&runner.egraph, target, input_set, ilp_timeout_secs);
+
+    Ok(Comparison {
+        egraph_nodes: runner.egraph.total_size(),
+        egraph_classes: runner.egraph.number_of_classes(),
+        egg_cost,
+        ilp_cost: ilp.as_ref().map(|r| r.cost),
+        ilp_optimal: ilp.as_ref().map(|r| r.optimal).unwrap_or(false),
+        ilp_secs: ilp.as_ref().map(|r| r.secs).unwrap_or(0.0),
+    })
+}
+
+/// Shared extraction tail for both extractors: reject unreachable targets (infinite cost),
+/// normalize the extracted mixer by its smallest volume, and package it into a [`Sequence`].
+fn finalize(
+    cost: f64,
+    best_expr: RecExpr<MixLang>,
+    target_concentration: Concentration,
+) -> Result<Sequence, MixerGenerationError> {
     // Out-of-input leaves cost `f64::MAX`, so any non-finite / saturated cost means every
     // extracted candidate had to rely on a concentration we don't actually have. That is an
     // unreachable target, not a usable mixer, so fail loudly instead of returning garbage.
     if !cost.is_finite() || cost >= f64::MAX {
-        return Err(MixerGenerationError::NoValidMixerFound(
-            target_concentration,
-        ));
+        return Err(MixerGenerationError::NoValidMixerFound(target_concentration));
     }
 
     let best_expr_normalized_str = normalize_expr_by_min_volume(&best_expr);
@@ -462,11 +562,10 @@ pub fn saturate(
         .map_err(|e| MixerGenerationError::SaturationError(e.to_string()))?;
 
     println!("{best_expr_normalized} cost {cost}");
-    let sequence = Sequence {
+    Ok(Sequence {
         cost,
         best_expr: best_expr_normalized,
-    };
-    Ok(sequence)
+    })
 }
 
 pub struct Sequence {

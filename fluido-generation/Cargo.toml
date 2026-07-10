@@ -3,7 +3,23 @@ name = "fluido-generation"
 version = "0.0.0"
 edition = "2021"
 
+[features]
+# Experimental: extract the best mixer with extraction-gym's ILP (COIN-CBC) DAG
+# extractor instead of egg's native tree extractor. Requires the CBC solver + a
+# working `pkg-config` at build time (`brew install cbc pkg-config`).
+ilp-cbc = ["dep:coin_cbc", "dep:egraph-serialize", "dep:indexmap"]
+
 [dependencies]
 anyhow = { workspace  = true }
 egg = { workspace = true }
 fluido-types = { path = "../fluido-types/" }
+
+# ILP extractor experiment (feature = "ilp-cbc").
+coin_cbc = { version = "0.1.6", optional = true }
+indexmap = { version = "2", optional = true }
+egraph-serialize = { git = "https://github.com/egraphs-good/egraph-serialize", rev = "951b829a434f4008c7b45ba4ac0da1037d2da90", optional = true }
+
+# Full-set egg-vs-ILP comparison harness; needs the ILP extractor.
+[[example]]
+name = "ilp_bench"
+required-features = ["ilp-cbc"]
