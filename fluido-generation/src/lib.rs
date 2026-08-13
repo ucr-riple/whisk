@@ -1,9 +1,13 @@
 use egg::{rewrite as rw, *};
 use fluido_types::{
+    cost::CostConfig,
     error::MixerGenerationError,
     fluid::{Concentration, Fluid, LimitedFloat, Volume},
 };
 use std::{collections::HashSet, time::Duration};
+
+mod extractor;
+use extractor::GreedyDAGExtractor;
 
 define_language! {
     pub enum MixLang {
@@ -409,6 +413,18 @@ pub fn saturate(
     time_limit: u64,
     input_space: &[Fluid],
 ) -> Result<Sequence, MixerGenerationError> {
+    saturate_with_cost(target_concentration, time_limit, input_space, CostConfig::default())
+}
+
+/// Like `saturate`, but switches to the DAG-aware extractor when `cost.reactant_cost != 0`.
+/// The DAG extractor uses the paper's "shared at most once" heuristic: a mix used twice pays
+/// for one operation, a mix used three times pays for two, etc. (`((use_count + 1) / 2)`).
+pub fn saturate_with_cost(
+    target_concentration: Concentration,
+    time_limit: u64,
+    input_space: &[Fluid],
+    cost: CostConfig,
+) -> Result<Sequence, MixerGenerationError> {
     let mut initial_egraph = EGraph::new(ArithmeticAnalysis);
     // Volume is inert (all mixing is 1:1), so the starting volume is just a constant 1.0 and is
     // never divided. This is what keeps the e-graph free of a volume dimension.
@@ -443,14 +459,23 @@ pub fn saturate(
 
     runner.print_report();
 
-    let extractor = Extractor::new(&runner.egraph, OpCost::new(input_space, &runner.egraph));
+    let (best_expr, extracted_cost) = if cost.reactant_cost != 0.0 {
+        // DAG-aware extractor: uses the paper's ((use_count + 1) / 2) sharing heuristic so that
+        // a mix used twice is counted as one physical operation.
+        let mut dag_extractor =
+            GreedyDAGExtractor::new(&runner.egraph, input_space.clone());
+        dag_extractor
+            .find_best(&runner.egraph, target)
+            .ok_or(MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?
+    } else {
+        // Standard tree extractor: minimises mix count, never produces shared intermediates.
+        let extractor = Extractor::new(&runner.egraph, OpCost::new(input_space, &runner.egraph));
+        let (c, e) = extractor.find_best(target);
+        (e, c)
+    };
 
-    let (cost, best_expr) = extractor.find_best(target);
-
-    // Out-of-input leaves cost `f64::MAX`, so any non-finite / saturated cost means every
-    // extracted candidate had to rely on a concentration we don't actually have. That is an
-    // unreachable target, not a usable mixer, so fail loudly instead of returning garbage.
-    if !cost.is_finite() || cost >= f64::MAX {
+    // Non-finite cost means every extracted candidate relied on a concentration we don't have.
+    if !extracted_cost.is_finite() {
         return Err(MixerGenerationError::NoValidMixerFound(
             target_concentration,
         ));
@@ -461,9 +486,9 @@ pub fn saturate(
         .parse::<RecExpr<MixLang>>()
         .map_err(|e| MixerGenerationError::SaturationError(e.to_string()))?;
 
-    println!("{best_expr_normalized} cost {cost}");
+    println!("{best_expr_normalized} cost {extracted_cost}");
     let sequence = Sequence {
-        cost,
+        cost: extracted_cost,
         best_expr: best_expr_normalized,
     };
     Ok(sequence)

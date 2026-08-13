@@ -1,9 +1,11 @@
 use fluido_types::expr::Expr;
 use petgraph::graph::{DiGraph, NodeIndex};
+use std::collections::HashMap;
 
 pub struct Graph {
     graph: DiGraph<Expr, ()>,
     root: Option<NodeIndex>,
+    memo: HashMap<Expr, NodeIndex>,
 }
 
 impl AsRef<DiGraph<Expr, ()>> for Graph {
@@ -17,21 +19,47 @@ impl Graph {
         Self {
             graph: DiGraph::new(),
             root: None,
+            memo: HashMap::new(),
         }
     }
 
-    fn add_expr(&mut self, expr: &Expr) -> NodeIndex {
+    /// Add `expr` to the graph, sharing Mix nodes that appear more than once (up to once shared,
+    /// i.e. used by at most 2 consumers). This produces DAG structure that regularization can
+    /// inspect and decide whether to duplicate or keep shared based on cost.
+    fn add_expr(&mut self, expr: &Expr, usages: &mut HashMap<Expr, usize>) -> NodeIndex {
+        let max_shared_uses = match expr {
+            Expr::Mix(_, _) => 2,
+            _ => usize::MAX,
+        };
+
+        let usage_count = *usages.get(expr).unwrap_or(&0);
+
+        if usage_count < max_shared_uses {
+            if let Some(&existing) = self.memo.get(expr) {
+                *usages.entry(expr.clone()).or_insert(0) += 1;
+                return existing;
+            }
+        }
+
         let index = self.graph.add_node(expr.clone());
         if self.root.is_none() {
             self.root = Some(index);
         }
 
-        if let Expr::Mix(left, right) = expr {
-            let left_index = self.add_expr(left);
-            let right_index = self.add_expr(right);
-            self.graph.add_edge(index, left_index, ());
-            self.graph.add_edge(index, right_index, ());
+        if usage_count < max_shared_uses {
+            self.memo.insert(expr.clone(), index);
         }
+        *usages.entry(expr.clone()).or_insert(0) += 1;
+
+        if let Expr::Mix(left, right) = expr {
+            let left_index = self.add_expr(left, usages);
+            let right_index = self.add_expr(right, usages);
+            // Edges go child→parent so Direction::Incoming gives inputs,
+            // matching the convention expected by fluido-regularization.
+            self.graph.add_edge(left_index, index, ());
+            self.graph.add_edge(right_index, index, ());
+        }
+
         index
     }
 
@@ -50,8 +78,8 @@ impl Graph {
                 ],
                 &|_, er| format!("label = \"{:?}\"", er.weight()),
                 &|_, nr| {
-                    let _node = &self.graph[nr.0];
-                    let node_label = match _node {
+                    let node = &self.graph[nr.0];
+                    let node_label = match node {
                         Expr::Mix(_, _) => "mix".to_string(),
                         Expr::Fluid(fl) => format!("{}", fl),
                         Expr::LimitedFloat(fl) => format!("{}", fl),
@@ -66,7 +94,8 @@ impl Graph {
 impl From<&Expr> for Graph {
     fn from(expr: &Expr) -> Self {
         let mut wrapper = Graph::new();
-        wrapper.add_expr(expr);
+        let mut usages = HashMap::new();
+        wrapper.add_expr(expr, &mut usages);
         wrapper
     }
 }
@@ -93,8 +122,8 @@ mod tests {
         let expr = Expr::parse(expr_str).unwrap();
         let graph_wrapper: Graph = (&expr).into();
 
-        assert_eq!(graph_wrapper.graph.node_count(), 3); // One Mix and two Numbers
-        assert_eq!(graph_wrapper.graph.edge_count(), 2); // Two edges from Mix to Numbers
+        assert_eq!(graph_wrapper.graph.node_count(), 3);
+        assert_eq!(graph_wrapper.graph.edge_count(), 2);
     }
 
     #[test]
@@ -103,8 +132,21 @@ mod tests {
         let expr = Expr::parse(expr_str).unwrap();
         let graph_wrapper: Graph = (&expr).into();
 
-        assert_eq!(graph_wrapper.graph.node_count(), 5); // Two Mix and three Numbers
-        assert_eq!(graph_wrapper.graph.edge_count(), 4); // Edges connecting Mixes to Numbers
+        assert_eq!(graph_wrapper.graph.node_count(), 5);
+        assert_eq!(graph_wrapper.graph.edge_count(), 4);
+    }
+
+    #[test]
+    fn shared_subexpr_produces_dag() {
+        // The same intermediate (mix 0 1) appears twice — should share one graph node.
+        let expr_str = "(mix (mix (fluid 0.0 1) (fluid 1.0 1)) (mix (fluid 0.0 1) (fluid 1.0 1)))";
+        let expr = Expr::parse(expr_str).unwrap();
+        let graph_wrapper: Graph = (&expr).into();
+
+        // 1 root mix + 1 shared child mix + 2 fluid leaves = 4 nodes (not 7 as a pure tree)
+        assert_eq!(graph_wrapper.graph.node_count(), 4);
+        // root mix has 2 edges to the shared child; shared child has 2 edges to its 2 fluids
+        assert_eq!(graph_wrapper.graph.edge_count(), 4);
     }
 
     #[test]
@@ -113,7 +155,7 @@ mod tests {
         let expr = Expr::parse(expr_str).unwrap();
         let graph_wrapper: Graph = (&expr).into();
         let dot = graph_wrapper.dot();
-        let expected = "digraph {\n    0 [ label = mix]\n    1 [ label = mix]\n    2 [ label = (fluid 0.0 1.0)]\n    3 [ label = (fluid 0.2 1.0)]\n    4 [ label = (fluid 0.1 1.0)]\n    1 -> 2 [ label = \"()\"]\n    1 -> 3 [ label = \"()\"]\n    0 -> 1 [ label = \"()\"]\n    0 -> 4 [ label = \"()\"]\n}\n";
+        let expected = "digraph {\n    0 [ label = mix]\n    1 [ label = mix]\n    2 [ label = (fluid 0.0 1.0)]\n    3 [ label = (fluid 0.2 1.0)]\n    4 [ label = (fluid 0.1 1.0)]\n    2 -> 1 [ label = \"()\"]\n    3 -> 1 [ label = \"()\"]\n    1 -> 0 [ label = \"()\"]\n    4 -> 0 [ label = \"()\"]\n}\n";
         assert_eq!(dot, expected)
     }
 }

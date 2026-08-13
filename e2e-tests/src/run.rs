@@ -10,6 +10,7 @@ use crate::{
 };
 use colored::Colorize;
 use fluido_core::{Config, LogConfig, MixerGenerationConfig, MixerGenerator};
+use fluido_types::cost::CostConfig;
 
 pub async fn run(run_config: &RunConfig, filter_config: &FilterConfig) -> anyhow::Result<()> {
     let mut discovered_tests = discover_test_configs()?;
@@ -47,7 +48,7 @@ pub async fn run(run_config: &RunConfig, filter_config: &FilterConfig) -> anyhow
         let mixer_config = MixerGenerationConfig::new(time_limit, mixer_generator);
         // TODO: expose extra logging steps to the test toml.
         let logging = LogConfig::silent();
-        let config = Config::new(mixer_config, logging);
+        let config = Config::new(mixer_config, logging, CostConfig::default());
         // Runs the search_mixer_design routine with test setup
         let (result, output) = harness::run_saturation(test_manifest, config).await?;
         if !result {

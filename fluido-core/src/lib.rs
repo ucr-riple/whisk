@@ -11,6 +11,7 @@ use fluido_parse::parser::Parse;
 #[cfg(feature = "regalloc")]
 use fluido_types::error::InterefenceGraphGenerationError;
 use fluido_types::{
+    cost::CostConfig,
     error::{FluidoError, IRGenerationError, MixerGenerationError},
     expr::Expr,
     fluid::{Concentration, Fluid},
@@ -42,17 +43,20 @@ impl MixerDesign {
 /// General configuration for fluido. Contains configuration settings for:
 ///  - Mixer generation
 ///  - Logging
+///  - Cost
 #[derive(Debug, Clone)]
 pub struct Config {
     generation: MixerGenerationConfig,
     logging: LogConfig,
+    cost: CostConfig,
 }
 
 impl Config {
-    pub fn new(generation: MixerGenerationConfig, logging: LogConfig) -> Self {
+    pub fn new(generation: MixerGenerationConfig, logging: LogConfig, cost: CostConfig) -> Self {
         Self {
             generation,
             logging,
+            cost,
         }
     }
 }
@@ -120,11 +124,16 @@ fn generate_mixer_sequence(
     input_space: &[Fluid],
     time_limit: u64,
     mixer_generator: MixerGenerator,
+    cost_config: CostConfig,
 ) -> Result<Sequence, MixerGenerationError> {
     match mixer_generator {
         MixerGenerator::EqualitySaturation => {
-            let generated_mixer_sequence =
-                fluido_generation::saturate(target_concentration, time_limit, input_space)?;
+            let generated_mixer_sequence = fluido_generation::saturate_with_cost(
+                target_concentration,
+                time_limit,
+                input_space,
+                cost_config,
+            )?;
             Ok(generated_mixer_sequence)
         }
     }
@@ -182,14 +191,25 @@ pub fn search_mixer_design(
         input_space,
         time_limit,
         mixer_generator,
+        config.cost,
     )?;
 
     let expr_str = format!("{}", mixer_sequence.best_expr);
     let cost = mixer_sequence.cost;
 
     let graph = generate_graph(mixer_sequence)?;
+    let mixer_graph_dot = graph.dot();
     if config.logging.show_mixer_graph {
-        println!("{}", graph.dot());
+        println!("{mixer_graph_dot}");
+        let regularized_dot = fluido_regularization::regularize_dot_with_config(
+            &mixer_graph_dot,
+            fluido_regularization::RegularizationConfig {
+                cost_params: config.cost,
+                ..Default::default()
+            },
+        )
+        .map_err(|e| IRGenerationError::ParseError(e.to_string()))?;
+        println!("{regularized_dot}");
     }
 
     let mut ir_builder = IRBuilder::default();

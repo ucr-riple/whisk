@@ -32,4 +32,16 @@ pub struct Args {
     /// Show interference graph for the produced flat-ir.
     #[arg(long)]
     pub show_interference: bool,
+
+    /// Cost of one mix operation, used by regularization.
+    #[arg(long, default_value_t = 1.0)]
+    pub mixing_unit_cost: f64,
+
+    /// Cost of one direct reactant input, used by regularization.
+    #[arg(long, default_value_t = 0.0)]
+    pub reactant_cost: f64,
+
+    /// Cost of one storage unit, used by regularization.
+    #[arg(long, default_value_t = 3.0)]
+    pub storage_unit_cost: f64,
 }
