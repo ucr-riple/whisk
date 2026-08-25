@@ -37,11 +37,12 @@ pub struct Args {
     #[arg(long, default_value_t = 1.0)]
     pub mixing_unit_cost: f64,
 
-    /// Cost of one direct reactant input, used by regularization.
+    /// Cost per reactant input, used by regularization. When non-zero, also activates the
+    /// DAG-aware extractor. 0 = tree extraction (default).
     #[arg(long, default_value_t = 0.0)]
     pub reactant_cost: f64,
 
-    /// Cost of one storage unit, used by regularization.
+    /// Cost per storage unit, used by regularization's sharing/duplication decisions.
     #[arg(long, default_value_t = 3.0)]
     pub storage_unit_cost: f64,
 }
