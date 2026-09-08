@@ -46,7 +46,8 @@ mod tests {
     #[test]
     fn test_operand_display() {
         let const_op = Operand::Const(get_dummy_fluid());
-        assert_eq!(format!("{}", const_op), "(fluid 0.1 1.0)");
+        // 0.1 is quantized to the nearest 1/256 (see LimitedFloat::EPSILON): 26/256 = 0.1015625.
+        assert_eq!(format!("{}", const_op), "(fluid 0.1015625 1.0)");
 
         let vreg_op = Operand::VirtualRegister(42);
         assert_eq!(format!("{}", vreg_op), "%42");
@@ -58,7 +59,7 @@ mod tests {
             Operand::Const(get_dummy_fluid()),
             Operand::VirtualRegister(1),
         ));
-        assert_eq!(format!("{}", store_op), "store (fluid 0.1 1.0) %1");
+        assert_eq!(format!("{}", store_op), "store (fluid 0.1015625 1.0) %1");
 
         let mix_op = IROp::Mix((
             Operand::VirtualRegister(1),

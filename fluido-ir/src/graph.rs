@@ -155,7 +155,10 @@ mod tests {
         let expr = Expr::parse(expr_str).unwrap();
         let graph_wrapper: Graph = (&expr).into();
         let dot = graph_wrapper.dot();
-        let expected = "digraph {\n    0 [ label = mix]\n    1 [ label = mix]\n    2 [ label = (fluid 0.0 1.0)]\n    3 [ label = (fluid 0.2 1.0)]\n    4 [ label = (fluid 0.1 1.0)]\n    2 -> 1 [ label = \"()\"]\n    3 -> 1 [ label = \"()\"]\n    1 -> 0 [ label = \"()\"]\n    4 -> 0 [ label = \"()\"]\n}\n";
+        // Concentrations are quantized to the nearest 1/256 (see LimitedFloat::EPSILON), so
+        // 0.2 and 0.1 land on 0.19921875 (51/256) and 0.1015625 (26/256), not their decimal
+        // literals.
+        let expected = "digraph {\n    0 [ label = mix]\n    1 [ label = mix]\n    2 [ label = (fluid 0.0 1.0)]\n    3 [ label = (fluid 0.19921875 1.0)]\n    4 [ label = (fluid 0.1015625 1.0)]\n    2 -> 1 [ label = \"()\"]\n    3 -> 1 [ label = \"()\"]\n    1 -> 0 [ label = \"()\"]\n    4 -> 0 [ label = \"()\"]\n}\n";
         assert_eq!(dot, expected)
     }
 }

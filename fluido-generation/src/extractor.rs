@@ -2,7 +2,7 @@ use egg::{Id, Language, RecExpr};
 use std::collections::{HashMap, HashSet};
 
 use crate::{ArithmeticAnalysis, MixLang};
-use fluido_types::fluid::Concentration;
+use fluido_types::{cost::CostConfig, fluid::Concentration};
 
 type EGraph = egg::EGraph<MixLang, ArithmeticAnalysis>;
 
@@ -32,17 +32,18 @@ pub struct GreedyDAGExtractor {
     input_space: HashSet<Concentration>,
     costs_map: HashMap<Id, CostSet>,
     mix_eclasses: HashSet<Id>,
+    cost: CostConfig,
 }
 
 impl GreedyDAGExtractor {
-    pub fn new(egraph: &EGraph, input_space: HashSet<Concentration>) -> Self {
+    pub fn new(egraph: &EGraph, input_space: HashSet<Concentration>, cost: CostConfig) -> Self {
         let mut mix_eclasses = HashSet::new();
         for class in egraph.classes() {
             if class.nodes.iter().any(|n| matches!(n, MixLang::Mix(_))) {
                 mix_eclasses.insert(class.id);
             }
         }
-        Self { input_space, costs_map: HashMap::new(), mix_eclasses }
+        Self { input_space, costs_map: HashMap::new(), mix_eclasses, cost }
     }
 
     pub fn find_best(
@@ -150,7 +151,7 @@ impl GreedyDAGExtractor {
         match enode {
             MixLang::LimitedFloat(_) => 0.0,
             MixLang::Add(_) | MixLang::Sub(_) | MixLang::Div(_) | MixLang::Mult(_) => 100.0,
-            MixLang::Mix(_) => 1.0,
+            MixLang::Mix(_) => self.cost.mixing_unit_cost,
             MixLang::Fluid(fl) => {
                 let conc_id = egraph.find(fl[0]);
                 let vol_id = egraph.find(fl[1]);
@@ -159,7 +160,16 @@ impl GreedyDAGExtractor {
                     egraph[vol_id].data.clone().expect_limited_float(),
                 ) {
                     (Some(conc), Some(_vol)) => {
-                        if self.input_space.contains(&conc) { 0.0 } else { f64::INFINITY }
+                        if !self.input_space.contains(&conc) {
+                            f64::INFINITY
+                        } else if conc == Concentration::from(1.0) {
+                            // reactant_cost prices the pure reactant (100%) specifically — the
+                            // precious stock solution — not every dispense. A diluent/buffer
+                            // (0% or any other concentration on hand) is free.
+                            self.cost.reactant_cost
+                        } else {
+                            0.0
+                        }
                     }
                     _ => f64::INFINITY,
                 }

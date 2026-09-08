@@ -117,7 +117,7 @@ So equality saturation is able to find:
 and saturation continues like this.
 
 
-- One thing to note here is the `Concentration` representation used for the saturation. To be able to control the search space, a special representation for concentrations are used rather than a 'normal' `f64`. This allows the control over precision. Currently the `Concentration::EPSILON` = `0.0001`. Which means `0.00002` and `0.00004` are essentially the same concentation for the purpose of saturation. 
+- One thing to note here is the `Concentration` representation used for the saturation. To be able to control the search space, a special representation for concentrations are used rather than a 'normal' `f64`. This allows the control over precision. Currently the `Concentration::EPSILON` = `1.0 / 256.0`, a power of two chosen so it's exactly representable in binary floating point and matches the mixing model (repeated 1:1 mixing only ever reaches concentrations with a power-of-two denominator). This means any two concentrations within `1/256` of each other are treated as the same for the purpose of saturation, and displayed/stored concentrations are always quantized to the nearest multiple of `1/256` (e.g. `0.1` becomes `0.1015625`).
 
 
 ### Arithmetic Reasoning

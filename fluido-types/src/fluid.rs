@@ -140,7 +140,9 @@ mod tests {
 
         let resulting_fluid = fluid_a.mix(&fluid_b);
 
-        let expected_concentration = Concentration::from(0.15);
+        // 0.1 and 0.2 are each quantized to the nearest 1/256 before mixing (0.1015625 and
+        // 0.19921875), so the average lands on 39/256 = 0.15234375, not exactly 0.15.
+        let expected_concentration = Concentration::from(0.15234375);
         let expected_volume = Volume::from(2.0);
         let expected_fluid = Fluid::new(expected_concentration, expected_volume);
 

@@ -239,7 +239,11 @@ mod tests {
         let num_c: LimitedFloat = 0.9f64.into();
         let num_d: LimitedFloat = 0.1f64.into();
 
-        let expected: LimitedFloat = 0.02f64.into();
+        // Add sums the already-quantized `wrapped` ticks directly (no re-rounding), so this is
+        // not the same value as quantizing 0.02 independently: 0.01 rounds to 3 ticks (of
+        // 1/256), and 3 + 3 = 6 ticks, while 0.02 alone rounds to 5 ticks. This is ordinary
+        // fixed-point drift, the same phenomenon as 0.1 + 0.2 != 0.3 in plain floats.
+        let expected = LimitedFloat { wrapped: 6 };
         let expected_2: LimitedFloat = 1.0f64.into();
         let sum = num_a + num_b;
         let sum2 = num_c + num_d;
@@ -280,7 +284,8 @@ mod tests {
     #[test]
     fn test_lf_display() {
         let num_a: LimitedFloat = 0.01f64.into();
-        let expected = "0.01";
+        // 0.01 quantizes to the nearest 1/256 tick: round(0.01 * 256) = 3, displayed as 3/256.
+        let expected = "0.01171875";
         let num_a_str = format!("{num_a}");
         assert_eq!(num_a_str, expected);
         let num_b: LimitedFloat = 0f64.into();

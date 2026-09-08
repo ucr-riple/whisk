@@ -354,7 +354,11 @@ pub fn find_bottlenecks(
             0
         };
 
-        if lifetime > 0 && range.label.contains("mix") {
+        // Every node's output is a discrete physical droplet — whether freshly dispensed from
+        // a reactant reservoir or produced by a mix — and can only be consumed once. So any
+        // node with lifetime > 0 (i.e. it has at least one consumer) is a duplication candidate,
+        // not just `mix` nodes.
+        if lifetime > 0 {
             let depth = compute_depth(original_graph, node);
 
             let interference_degree = interference_graph.graph.neighbors(node).count();

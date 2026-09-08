@@ -153,6 +153,16 @@ pub fn evaluate_duplication(
         .count()
         .max(1);
 
+    // Mixing and splitting happen in the same physical step: a mix's two input droplets come
+    // out as two output droplets of the same (averaged) concentration and volume. So one mix
+    // instance already serves up to 2 consumers for free — only a 3rd+ consumer needs another
+    // physical run. A reactant dispense has no such bonus: one dispense is one droplet.
+    let capacity: usize = if bottleneck.label == "mix" { 2 } else { 1 };
+    // Total physical instances needed to cover every consumer, each yielding up to `capacity`
+    // droplets (the last instance's spare droplet goes to waste if usage_count isn't a multiple
+    // of capacity).
+    let instances_needed = usage_count.div_ceil(capacity);
+
     let current_storage = crate::interference::compute_storage_for_model(graph, model);
     let storage_cost = (current_storage as f64) * params.storage_unit_cost;
 
@@ -167,8 +177,8 @@ pub fn evaluate_duplication(
         total_cost: current_total_cost,
     };
 
-    let duplicated_mixing = subgraph_cost.mixing_units * usage_count;
-    let duplicated_reactants = subgraph_cost.reactants * usage_count;
+    let duplicated_mixing = subgraph_cost.mixing_units * instances_needed;
+    let duplicated_reactants = subgraph_cost.reactants * instances_needed;
 
     // Simulate duplication and compute new storage units
     let simulated_graph = simulate_single_duplication(graph, bottleneck.node);
@@ -200,8 +210,11 @@ pub fn evaluate_duplication(
         0.0
     };
 
+    // Beyond natural capacity, duplicating the producing subgraph for the extra consumers is a
+    // correctness requirement, not a cost tradeoff — `savings` is still tracked (for
+    // reporting/ordering) but never gates it.
     let should_duplicate =
-        (usage_count > 1 && savings > 0.0) || (usage_count >= 1 && long_edge_benefit > 0.0);
+        usage_count > capacity || (usage_count >= 1 && long_edge_benefit > 0.0);
 
     let total_savings = savings.max(long_edge_benefit);
 

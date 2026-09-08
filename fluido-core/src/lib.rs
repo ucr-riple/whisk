@@ -21,6 +21,9 @@ use fluido_types::{
 pub struct MixerDesign {
     mixer_expr: String,
     cost: f64,
+    /// The mixer's computation graph after regularization: every node's output (reactant or
+    /// mix) is used by at most one consumer, duplicated as needed. See fluido-regularization.
+    regularized_dot: String,
     /// Minimum storage units needed, computed via z3 graph coloring. `None` when the crate is
     /// built without the `regalloc` feature (the default), i.e. generation/IR only.
     storage_units_needed: Option<u64>,
@@ -33,6 +36,10 @@ impl MixerDesign {
 
     pub fn cost(&self) -> f64 {
         self.cost
+    }
+
+    pub fn regularized_dot(&self) -> &str {
+        &self.regularized_dot
     }
 
     pub fn storage_units_needed(&self) -> Option<u64> {
@@ -199,16 +206,16 @@ pub fn search_mixer_design(
 
     let graph = generate_graph(mixer_sequence)?;
     let mixer_graph_dot = graph.dot();
+    let regularized_dot = fluido_regularization::regularize_dot_with_config(
+        &mixer_graph_dot,
+        fluido_regularization::RegularizationConfig {
+            cost_params: config.cost,
+            ..Default::default()
+        },
+    )
+    .map_err(|e| IRGenerationError::ParseError(e.to_string()))?;
     if config.logging.show_mixer_graph {
         println!("{mixer_graph_dot}");
-        let regularized_dot = fluido_regularization::regularize_dot_with_config(
-            &mixer_graph_dot,
-            fluido_regularization::RegularizationConfig {
-                cost_params: config.cost,
-                ..Default::default()
-            },
-        )
-        .map_err(|e| IRGenerationError::ParseError(e.to_string()))?;
         println!("{regularized_dot}");
     }
 
@@ -237,6 +244,7 @@ pub fn search_mixer_design(
     let mixer_design = MixerDesign {
         mixer_expr: expr_str,
         cost,
+        regularized_dot,
         storage_units_needed,
     };
     Ok(mixer_design)

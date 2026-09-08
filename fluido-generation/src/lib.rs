@@ -209,16 +209,19 @@ impl Analysis<MixLang> for ArithmeticAnalysis {
 pub struct OpCost<'a> {
     input_space: HashSet<Concentration>,
     egraph: &'a EGraph<MixLang, ArithmeticAnalysis>,
+    cost: CostConfig,
 }
 
 impl<'a> OpCost<'a> {
     pub(crate) fn new(
         input_space: HashSet<Concentration>,
         egraph: &'a EGraph<MixLang, ArithmeticAnalysis>,
+        cost: CostConfig,
     ) -> Self {
         Self {
             input_space,
             egraph,
+            cost,
         }
     }
 
@@ -244,7 +247,7 @@ impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
             MixLang::Sub(_) => 100.0,
             MixLang::Div(_) => 100.0,
             MixLang::Mult(_) => 100.0,
-            MixLang::Mix(_) => 1.0,
+            MixLang::Mix(_) => self.cost.mixing_unit_cost,
             MixLang::Fluid(fl) => {
                 let conc_id = fl[0];
                 let vol_id = fl[1];
@@ -253,17 +256,22 @@ impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
                     self.egraph[conc_id].data.clone().expect_limited_float(),
                     self.egraph[vol_id].data.clone().expect_limited_float(),
                 ) {
-                    let fluid = Fluid::new(conc, vol);
+                    let fluid = Fluid::new(conc.clone(), vol);
                     // A mixer may only bottom out at concentrations we actually have on hand
                     // (the input space). Any other leaf concentration is physically unavailable,
                     // so make it effectively infinite: extraction will never "buy" a non-input
                     // fluid, and if no valid decomposition exists the best cost stays infinite,
                     // which `saturate` turns into a hard `NoValidMixerFound` error instead of a
                     // silently-wrong graph.
-                    if self.is_direct_fluid_available(&fluid) {
-                        0.0
-                    } else {
+                    if !self.is_direct_fluid_available(&fluid) {
                         f64::MAX
+                    } else if conc == Concentration::from(1.0) {
+                        // reactant_cost prices the pure reactant (100%) specifically — the
+                        // precious stock solution — not every dispense. A diluent/buffer
+                        // (0% or any other concentration on hand) is free.
+                        self.cost.reactant_cost
+                    } else {
+                        0.0
                     }
                 } else {
                     1000.0
@@ -444,6 +452,10 @@ pub fn saturate_with_cost(
     // `time_limit`. For reproducing/iterating on bugs these can be capped via env vars so a
     // run finishes quickly and with bounded memory (saturation is otherwise multi-GB):
     //   FLUIDO_NODE_LIMIT, FLUIDO_ITER_LIMIT, FLUIDO_TIME_LIMIT (seconds, overrides arg).
+    //   FLUIDO_DUMP_EGRAPH=path writes the saturated e-graph as Graphviz DOT to `path` (use
+    //   `EGraph::dot().to_dot`, not `.to_svg`/`.to_png` — those shell out to a `dot` binary,
+    //   and old Graphviz builds segfault on this output; render the .dot file with a modern
+    //   Graphviz instead, e.g. viz.js in a browser).
     let node_limit = env_usize("FLUIDO_NODE_LIMIT").unwrap_or(10000000000000000);
     let iter_limit = env_usize("FLUIDO_ITER_LIMIT").unwrap_or(100000);
     let time_limit = env_usize("FLUIDO_TIME_LIMIT")
@@ -459,17 +471,23 @@ pub fn saturate_with_cost(
 
     runner.print_report();
 
+    if let Ok(path) = std::env::var("FLUIDO_DUMP_EGRAPH") {
+        runner.egraph.dot().to_dot(&path).expect("dump egraph dot");
+        eprintln!("dumped egraph to {path}");
+    }
+
     let (best_expr, extracted_cost) = if cost.reactant_cost != 0.0 {
         // DAG-aware extractor: uses the paper's ((use_count + 1) / 2) sharing heuristic so that
         // a mix used twice is counted as one physical operation.
         let mut dag_extractor =
-            GreedyDAGExtractor::new(&runner.egraph, input_space.clone());
+            GreedyDAGExtractor::new(&runner.egraph, input_space.clone(), cost);
         dag_extractor
             .find_best(&runner.egraph, target)
             .ok_or(MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?
     } else {
         // Standard tree extractor: minimises mix count, never produces shared intermediates.
-        let extractor = Extractor::new(&runner.egraph, OpCost::new(input_space, &runner.egraph));
+        let extractor =
+            Extractor::new(&runner.egraph, OpCost::new(input_space, &runner.egraph, cost));
         let (c, e) = extractor.find_best(target);
         (e, c)
     };
