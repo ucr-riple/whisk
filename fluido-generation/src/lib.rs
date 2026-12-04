@@ -477,11 +477,10 @@ pub fn saturate_with_cost(
     }
 
     let (best_expr, extracted_cost) = if cost.reactant_cost != 0.0 {
-        // DAG-aware extractor: uses the paper's ((use_count + 1) / 2) sharing heuristic so that
-        // a mix used twice is counted as one physical operation.
-        let mut dag_extractor =
-            GreedyDAGExtractor::new(&runner.egraph, input_space.clone(), cost);
-        dag_extractor
+        // DAG-aware extractor: uses the paper's ((use_count + 1) / 2) sharing rule so that a mix
+        // used twice is one physical operation, and prices each candidate exactly as the mixer
+        // graph will be built (see `GreedyDAGExtractor`).
+        GreedyDAGExtractor::new(input_space.clone(), cost)
             .find_best(&runner.egraph, target)
             .ok_or(MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?
     } else {
