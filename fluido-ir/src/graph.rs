@@ -23,9 +23,14 @@ impl Graph {
         }
     }
 
-    /// Add `expr` to the graph, sharing Mix nodes that appear more than once (up to once shared,
-    /// i.e. used by at most 2 consumers). This produces DAG structure that regularization can
-    /// inspect and decide whether to duplicate or keep shared based on cost.
+    /// Add `expr` to the graph, sharing Mix nodes in groups of (at most) 2 consumers each —
+    /// mixing and splitting happen in the same physical step, so one mix instance yields two
+    /// droplets, and every *pair* of logical uses beyond the first can share one physical
+    /// instance the same way. `usages` counts occurrences seen so far for `expr`; uses 1-2
+    /// share instance A, uses 3-4 share a fresh instance B, uses 5-6 share instance C, and so
+    /// on — not just the first two uses with everything after forced unshared. This produces
+    /// DAG structure that regularization can inspect and decide whether to duplicate further
+    /// (beyond a pair) or keep shared, based on cost.
     fn add_expr(&mut self, expr: &Expr, usages: &mut HashMap<Expr, usize>) -> NodeIndex {
         let max_shared_uses = match expr {
             Expr::Mix(_, _) => 2,
@@ -33,8 +38,11 @@ impl Graph {
         };
 
         let usage_count = *usages.get(expr).unwrap_or(&0);
+        // Position within the current group of `max_shared_uses` uses that share one physical
+        // instance: 0 starts a fresh instance, anything else reuses the one just started.
+        let position_in_group = usage_count % max_shared_uses;
 
-        if usage_count < max_shared_uses {
+        if position_in_group != 0 {
             if let Some(&existing) = self.memo.get(expr) {
                 *usages.entry(expr.clone()).or_insert(0) += 1;
                 return existing;
@@ -46,9 +54,10 @@ impl Graph {
             self.root = Some(index);
         }
 
-        if usage_count < max_shared_uses {
-            self.memo.insert(expr.clone(), index);
-        }
+        // Always register: this instance starts a new group, so the next `max_shared_uses - 1`
+        // uses of the same expression should share it (overwriting whatever the previous group
+        // registered, since that group is now full).
+        self.memo.insert(expr.clone(), index);
         *usages.entry(expr.clone()).or_insert(0) += 1;
 
         if let Expr::Mix(left, right) = expr {

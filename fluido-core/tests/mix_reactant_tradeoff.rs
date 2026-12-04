@@ -139,7 +139,10 @@ fn run(target: f64, cost: CostConfig) -> Option<(usize, usize, f64)> {
     let design = search_mixer_design(config, Concentration::from(target), &input_space).ok()?;
     let dot = design.regularized_dot();
     let mixes = count_label(dot, "label = \"mix\"");
-    let reactants = count_label(dot, "label = \"(fluid");
+    // A "reactant" is specifically the pure input droplet (concentration 1.0) — the precious
+    // stock solution reactant_cost prices. The 0.0 diluent/buffer is a separate, free fluid and
+    // must not be counted here, or this conflates "total dispenses" with "reactant usage".
+    let reactants = count_label(dot, "label = \"(fluid 1.0 ");
     let achieved = evaluate_output_concentration(dot);
     Some((mixes, reactants, achieved))
 }
@@ -168,11 +171,14 @@ fn sweep_results() -> &'static Vec<TargetResult> {
     RESULTS.get_or_init(|| {
         let denominator = denominator();
         // Mixing prioritized: reactants are free, so this activates the tree extractor, which
-        // minimizes mix count and never shares.
-        let mix_priority = CostConfig::new(1.0, 0.0, 1.0);
+        // minimizes mix count and never shares. Storage cost is zero: `long_edge_benefit`
+        // is a re-timing heuristic that has nothing to do with this comparison, so it's
+        // switched off outright rather than left to (not) fire depending on lifetimes.
+        let mix_priority = CostConfig::new(1.0, 0.0, 0.0);
         // Reactant prioritized: mixing is free, reactant fetches are costly, so this activates
         // the DAG-aware extractor, which shares subexpressions to minimize reactant fetches.
-        let reactant_priority = CostConfig::new(0.0, 1.0, 1.0);
+        // Storage cost is zero for the same reason as above.
+        let reactant_priority = CostConfig::new(0.0, 1.0, 0.0);
 
         // Every target is an independent search, so run them across a worker pool instead of
         // one at a time — each search burns the full time budget regardless of outcome, so this

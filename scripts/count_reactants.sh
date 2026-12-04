@@ -31,7 +31,7 @@ for i in $(seq 1 255); do
     continue
   fi
 
-  conc=$(echo "scale=10; $i / 256" | bc)
+  conc=$(awk -v n="$i" 'BEGIN { printf "%.10f", n / 256 }')
   n=$(grep -c '(fluid 1.0 1.0)' "$dot_file" || true)
 
   echo -e "$i\t$conc\t$n"
@@ -42,7 +42,7 @@ for i in $(seq 1 255); do
   (( n > max )) && max=$n
 done
 
-avg=$(echo "scale=4; $total / $count" | bc)
+avg=$(awk -v t="$total" -v c="$count" 'BEGIN { printf "%.4f", t / c }')
 
 echo "" >&2
 echo "=== Summary ($count targets) ===" >&2

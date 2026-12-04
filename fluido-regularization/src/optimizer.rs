@@ -199,13 +199,19 @@ pub fn evaluate_duplication(
     let savings = current_cost.total_cost - duplicated_cost.total_cost;
 
     // In paper mode: pure cost comparison only (Whisk Algorithm 3 Phase 2).
-    // Otherwise: also consider long-lived single-consumer nodes in DFS mode where the
-    // storage cost over the lifetime outweighs the duplication cost.
-    let long_edge_benefit = if !match_paper && model == StorageModel::Dfs && bottleneck.lifetime > 2
+    // Otherwise: also consider long-lived single-consumer nodes in DFS mode, where holding the
+    // value in storage for its whole lifetime has a real cost. This is not weighed against a
+    // re-derivation cost: re-deriving isn't "duplicate a value" in the old sense (that's a
+    // mandatory capacity requirement, handled separately below) — for a single consumer it's a
+    // scheduling choice (compute it right before use vs. hold it), and mixing's second output
+    // being free makes any such "cost of recomputing" figure unreliable to weigh against. And
+    // if storage itself is free, there's nothing to benefit from avoiding, so skip entirely.
+    let long_edge_benefit = if !match_paper
+        && model == StorageModel::Dfs
+        && bottleneck.lifetime > 2
+        && params.storage_unit_cost != 0.0
     {
-        let duplication_cost = (subgraph_cost.mixing_units as f64 * params.mixing_unit_cost)
-            + (subgraph_cost.reactants as f64 * params.reactant_cost);
-        (bottleneck.lifetime as f64) * params.storage_unit_cost - duplication_cost
+        (bottleneck.lifetime as f64) * params.storage_unit_cost
     } else {
         0.0
     };
