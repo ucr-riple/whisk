@@ -206,82 +206,6 @@ impl Analysis<MixLang> for ArithmeticAnalysis {
     }
 }
 
-pub struct OpCost<'a> {
-    input_space: HashSet<Concentration>,
-    egraph: &'a EGraph<MixLang, ArithmeticAnalysis>,
-    cost: CostConfig,
-}
-
-impl<'a> OpCost<'a> {
-    pub(crate) fn new(
-        input_space: HashSet<Concentration>,
-        egraph: &'a EGraph<MixLang, ArithmeticAnalysis>,
-        cost: CostConfig,
-    ) -> Self {
-        Self {
-            input_space,
-            egraph,
-            cost,
-        }
-    }
-
-    fn is_fluid_in_input_space(&self, fluid: &Fluid) -> bool {
-        self.input_space.contains(fluid.concentration())
-    }
-
-    fn is_direct_fluid_available(&self, fluid: &Fluid) -> bool {
-        self.is_fluid_in_input_space(fluid)
-    }
-}
-
-impl<'a> egg::CostFunction<MixLang> for OpCost<'a> {
-    type Cost = f64;
-
-    fn cost<C>(&mut self, enode: &MixLang, mut costs: C) -> Self::Cost
-    where
-        C: FnMut(Id) -> Self::Cost,
-    {
-        let base_cost = match enode {
-            MixLang::LimitedFloat(_) => 0.0,
-            MixLang::Add(_) => 100.0,
-            MixLang::Sub(_) => 100.0,
-            MixLang::Div(_) => 100.0,
-            MixLang::Mult(_) => 100.0,
-            MixLang::Mix(_) => self.cost.mixing_unit_cost,
-            MixLang::Fluid(fl) => {
-                let conc_id = fl[0];
-                let vol_id = fl[1];
-
-                if let (Some(conc), Some(vol)) = (
-                    self.egraph[conc_id].data.clone().expect_limited_float(),
-                    self.egraph[vol_id].data.clone().expect_limited_float(),
-                ) {
-                    let fluid = Fluid::new(conc.clone(), vol);
-                    // A mixer may only bottom out at concentrations we actually have on hand
-                    // (the input space). Any other leaf concentration is physically unavailable,
-                    // so make it effectively infinite: extraction will never "buy" a non-input
-                    // fluid, and if no valid decomposition exists the best cost stays infinite,
-                    // which `saturate` turns into a hard `NoValidMixerFound` error instead of a
-                    // silently-wrong graph.
-                    if !self.is_direct_fluid_available(&fluid) {
-                        f64::MAX
-                    } else if conc == Concentration::from(1.0) {
-                        // reactant_cost prices the pure reactant (100%) specifically — the
-                        // precious stock solution — not every dispense. A diluent/buffer
-                        // (0% or any other concentration on hand) is free.
-                        self.cost.reactant_cost
-                    } else {
-                        0.0
-                    }
-                } else {
-                    1000.0
-                }
-            }
-        };
-        enode.fold(base_cost, |sum, id| sum + costs(id))
-    }
-}
-
 fn generate_rewrite_rules() -> Vec<Rewrite<MixLang, ArithmeticAnalysis>> {
     vec![
         // 1 unit : 1 unit mixing, so expansion keeps the (inert) volume and just splits a fluid
@@ -424,9 +348,10 @@ pub fn saturate(
     saturate_with_cost(target_concentration, time_limit, input_space, CostConfig::default())
 }
 
-/// Like `saturate`, but switches to the DAG-aware extractor when `cost.reactant_cost != 0`.
-/// The DAG extractor uses the paper's "shared at most once" heuristic: a mix used twice pays
-/// for one operation, a mix used three times pays for two, etc. (`((use_count + 1) / 2)`).
+/// Like `saturate`, but with an explicit cost configuration. Every configuration is extracted
+/// with the DAG-aware extractor (`GreedyDAGExtractor`), which prices each candidate exactly as
+/// the mixer graph will be built: a mix used u times runs ⌈u/2⌉ times (one run yields two
+/// droplets) and each run draws its inputs once.
 pub fn saturate_with_cost(
     target_concentration: Concentration,
     time_limit: u64,
@@ -476,20 +401,12 @@ pub fn saturate_with_cost(
         eprintln!("dumped egraph to {path}");
     }
 
-    let (best_expr, extracted_cost) = if cost.reactant_cost != 0.0 {
-        // DAG-aware extractor: uses the paper's ((use_count + 1) / 2) sharing rule so that a mix
-        // used twice is one physical operation, and prices each candidate exactly as the mixer
-        // graph will be built (see `GreedyDAGExtractor`).
-        GreedyDAGExtractor::new(input_space.clone(), cost)
-            .find_best(&runner.egraph, target)
-            .ok_or(MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?
-    } else {
-        // Standard tree extractor: minimises mix count, never produces shared intermediates.
-        let extractor =
-            Extractor::new(&runner.egraph, OpCost::new(input_space, &runner.egraph, cost));
-        let (c, e) = extractor.find_best(target);
-        (e, c)
-    };
+    // DAG-aware extractor for every cost configuration: a mix used twice is one physical
+    // operation, and each candidate is priced exactly as the mixer graph will be built (see
+    // `GreedyDAGExtractor`).
+    let (best_expr, extracted_cost) = GreedyDAGExtractor::new(input_space, cost)
+        .find_best(&runner.egraph, target)
+        .ok_or(MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?;
 
     // Non-finite cost means every extracted candidate relied on a concentration we don't have.
     if !extracted_cost.is_finite() {

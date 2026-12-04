@@ -1,11 +1,10 @@
 //! Regression test: for every reachable target concentration `i / DENOMINATOR`, running the
-//! search with reactant fetches free (`reactant_cost = 0`, selects the tree extractor, which
-//! minimizes mix count and doesn't care how many reactants it uses) should never come out ahead
-//! on reactant count versus running it with mixing free (`mixing_unit_cost = 0`, `reactant_cost`
-//! nonzero, selects the DAG-aware extractor, which shares subexpressions to minimize reactant
-//! fetches) — and vice versa for mix count. If either "wrong" config beats the "right" one on
-//! its own optimized dimension, that's a correctness bug in the cost model, extractor, or
-//! regularizer, not noise.
+//! search with reactant fetches free (`reactant_cost = 0`, so extraction minimizes mix count and
+//! doesn't care how many reactants it uses) should never come out ahead on reactant count versus
+//! running it with mixing free (`mixing_unit_cost = 0`, `reactant_cost` nonzero, so extraction
+//! shares subexpressions to minimize reactant fetches) — and vice versa for mix count. If either
+//! "wrong" config beats the "right" one on its own optimized dimension, that's a correctness bug
+//! in the cost model, extractor, or regularizer, not noise.
 //!
 //! Both configurations are run through the full pipeline (`search_mixer_design`), and counts are
 //! taken from the *regularized* graph (`MixerDesign::regularized_dot`) — the graph that actually
@@ -170,13 +169,14 @@ fn sweep_results() -> &'static Vec<TargetResult> {
     static RESULTS: OnceLock<Vec<TargetResult>> = OnceLock::new();
     RESULTS.get_or_init(|| {
         let denominator = denominator();
-        // Mixing prioritized: reactants are free, so this activates the tree extractor, which
-        // minimizes mix count and never shares. Storage cost is zero: `long_edge_benefit`
-        // is a re-timing heuristic that has nothing to do with this comparison, so it's
-        // switched off outright rather than left to (not) fire depending on lifetimes.
+        // Mixing prioritized: reactants are free, so extraction minimizes mix count alone; among
+        // designs with the fewest mixes, reactant use is arbitrary. Storage cost is zero:
+        // `long_edge_benefit` is a re-timing heuristic that has nothing to do with this
+        // comparison, so it's switched off outright rather than left to (not) fire depending on
+        // lifetimes.
         let mix_priority = CostConfig::new(1.0, 0.0, 0.0);
-        // Reactant prioritized: mixing is free, reactant fetches are costly, so this activates
-        // the DAG-aware extractor, which shares subexpressions to minimize reactant fetches.
+        // Reactant prioritized: mixing is free, reactant fetches are costly, so extraction
+        // shares subexpressions to minimize reactant fetches.
         // Storage cost is zero for the same reason as above.
         let reactant_priority = CostConfig::new(0.0, 1.0, 0.0);
 
