@@ -2,7 +2,9 @@
 //! string in, check the regularized DOT string that comes back. No crate-internal types are
 //! used, so these parse the fixed `export_dot_graph` text format directly.
 
-use fluido_regularization::{regularize_dot, regularize_dot_with_config, RegularizationConfig};
+use fluido_regularization::{
+    regularize_dot, regularize_dot_with_config, storage_bounds_dot, RegularizationConfig,
+};
 use fluido_types::cost::CostConfig;
 use std::collections::HashMap;
 
@@ -489,4 +491,70 @@ fn regularization_does_not_disconnect_the_graph() {
         assert_within_physical_capacity(&regularized);
         assert_all_mix_nodes_have_two_inputs(&regularized);
     }
+}
+
+#[test]
+fn storage_cost_unshares_only_when_the_saved_storage_pays_for_the_copy() {
+    // The DAG extractor's design for 140/256 (35/64): mix 5 (1/2) feeds mixes 4 and 0, and
+    // mix 4 (1/4) feeds mixes 7 and 3. Run in its best order it needs 2 storage modules.
+    // Giving mix 0 its own copy of 1/2 costs one mix and one reactant, and brings the minimum
+    // down to 1 module. With mixing, reactant and storage all costing 1 the copy costs 2 and
+    // saves 1, so the graph must stay as extracted; with storage costing 3 it saves 3 and the
+    // copy must be made.
+    let dot = r#"digraph {
+    0 [ label = mix]
+    1 [ label = mix]
+    2 [ label = (fluid 1.0 1.0)]
+    3 [ label = mix]
+    4 [ label = mix]
+    5 [ label = mix]
+    6 [ label = (fluid 0.0 1.0)]
+    7 [ label = mix]
+    2 -> 5 [ label = "()"]
+    6 -> 5 [ label = "()"]
+    5 -> 4 [ label = "()"]
+    6 -> 4 [ label = "()"]
+    4 -> 7 [ label = "()"]
+    6 -> 7 [ label = "()"]
+    4 -> 3 [ label = "()"]
+    7 -> 3 [ label = "()"]
+    2 -> 1 [ label = "()"]
+    3 -> 1 [ label = "()"]
+    1 -> 0 [ label = "()"]
+    5 -> 0 [ label = "()"]
+}"#;
+
+    let regularize = |storage_cost: f64| {
+        regularize_dot_with_config(
+            dot,
+            RegularizationConfig {
+                cost_params: CostConfig::new(1.0, 1.0, storage_cost),
+                ..Default::default()
+            },
+        )
+        .unwrap()
+    };
+    let mixes = |dot: &str| parse(dot).labels.values().filter(|l| *l == "mix").count();
+    let reactants = |dot: &str| {
+        parse(dot)
+            .labels
+            .values()
+            .filter(|l| l.starts_with("(fluid 1.0"))
+            .count()
+    };
+
+    let cheap = regularize(1.0);
+    let costly = regularize(3.0);
+    for regularized in [&cheap, &costly] {
+        assert_within_physical_capacity(regularized);
+        assert_all_mix_nodes_have_two_inputs(regularized);
+        assert_single_root(regularized);
+        assert!((evaluate_output_concentration(regularized) - 140.0 / 256.0).abs() < 1e-12);
+    }
+
+    assert_eq!((mixes(&cheap), reactants(&cheap)), (6, 2), "storage cost 1 must not un-share");
+    assert_eq!(storage_bounds_dot(&cheap).unwrap().measure(), 2);
+
+    assert_eq!((mixes(&costly), reactants(&costly)), (7, 3), "storage cost 3 must un-share 1/2");
+    assert_eq!(storage_bounds_dot(&costly).unwrap().measure(), 1);
 }

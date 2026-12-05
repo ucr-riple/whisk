@@ -144,7 +144,7 @@ pub fn evaluate_duplication(
     bottleneck: &BottleneckInfo,
     params: &CostParams,
     model: StorageModel,
-    match_paper: bool,
+    _match_paper: bool,
 ) -> DuplicationDecision {
     let subgraph_cost = compute_subgraph_cost(graph, bottleneck.node, params);
 
@@ -198,31 +198,13 @@ pub fn evaluate_duplication(
 
     let savings = current_cost.total_cost - duplicated_cost.total_cost;
 
-    // In paper mode: pure cost comparison only (Whisk Algorithm 3 Phase 2).
-    // Otherwise: also consider long-lived single-consumer nodes in DFS mode, where holding the
-    // value in storage for its whole lifetime has a real cost. This is not weighed against a
-    // re-derivation cost: re-deriving isn't "duplicate a value" in the old sense (that's a
-    // mandatory capacity requirement, handled separately below) — for a single consumer it's a
-    // scheduling choice (compute it right before use vs. hold it), and mixing's second output
-    // being free makes any such "cost of recomputing" figure unreliable to weigh against. And
-    // if storage itself is free, there's nothing to benefit from avoiding, so skip entirely.
-    let long_edge_benefit = if !match_paper
-        && model == StorageModel::Dfs
-        && bottleneck.lifetime > 2
-        && params.storage_unit_cost != 0.0
-    {
-        (bottleneck.lifetime as f64) * params.storage_unit_cost
-    } else {
-        0.0
-    };
-
     // Beyond natural capacity, duplicating the producing subgraph for the extra consumers is a
     // correctness requirement, not a cost tradeoff — `savings` is still tracked (for
-    // reporting/ordering) but never gates it.
-    let should_duplicate =
-        usage_count > capacity || (usage_count >= 1 && long_edge_benefit > 0.0);
+    // reporting/ordering) but never gates it. Cost-driven duplication to save storage is decided
+    // afterwards, on the whole graph, by `storage::unshare_for_storage`.
+    let should_duplicate = usage_count > capacity;
 
-    let total_savings = savings.max(long_edge_benefit);
+    let total_savings = savings;
 
     DuplicationDecision {
         bottleneck: bottleneck.clone(),

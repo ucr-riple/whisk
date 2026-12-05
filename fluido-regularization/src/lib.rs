@@ -4,6 +4,7 @@ mod dot_parser;
 mod graph_transform;
 mod interference;
 mod optimizer;
+mod storage;
 
 use dot_parser::{build_petgraph, parse_dot};
 use fluido_types::cost::CostConfig;
@@ -11,7 +12,14 @@ use graph_transform::{apply_optimizations, export_dot_graph};
 use optimizer::analyze_graph;
 
 pub use interference::StorageModel;
+pub use storage::StorageBounds;
 pub type CostParams = CostConfig;
+
+/// Lower and upper bounds (and, when cheap, the exact minimum) on the storage modules a mixer
+/// graph needs when its mixes run one at a time. See `storage`.
+pub fn storage_bounds_dot(dot: &str) -> Result<StorageBounds, String> {
+    Ok(storage::storage_bounds(&build_petgraph(&parse_dot(dot)?)))
+}
 
 #[derive(Debug, Clone)]
 pub struct RegularizationConfig {
@@ -47,7 +55,10 @@ pub fn regularize_dot_with_config(
         config.match_paper,
     );
 
-    let optimized_graph = apply_optimizations(&graph, &report.decisions);
+    let mut optimized_graph = apply_optimizations(&graph, &report.decisions);
+    if !config.match_paper {
+        storage::unshare_for_storage(&mut optimized_graph, &config.cost_params);
+    }
 
     Ok(export_dot_graph(&optimized_graph))
 }
