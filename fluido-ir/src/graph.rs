@@ -76,6 +76,21 @@ impl Graph {
         self.root
     }
 
+    /// One graph that builds every expression in `exprs`, with mix instances paired across all
+    /// of them exactly as within one (see `add_expr`): a subexpression used once by one target
+    /// and once by another is a single mix whose two droplets go one to each. Returns the graph
+    /// and, for each expression, the node that produces it. That node is not always a sink: a
+    /// target that another target is made from also feeds that target's mixes.
+    pub fn from_exprs(exprs: &[Expr]) -> (Self, Vec<NodeIndex>) {
+        let mut wrapper = Graph::new();
+        let mut usages = HashMap::new();
+        let outputs = exprs
+            .iter()
+            .map(|expr| wrapper.add_expr(expr, &mut usages))
+            .collect();
+        (wrapper, outputs)
+    }
+
     pub fn dot(&self) -> String {
         format!(
             "{:?}",
@@ -156,6 +171,21 @@ mod tests {
         assert_eq!(graph_wrapper.graph.node_count(), 4);
         // root mix has 2 edges to the shared child; shared child has 2 edges to its 2 fluids
         assert_eq!(graph_wrapper.graph.edge_count(), 4);
+    }
+
+    #[test]
+    fn targets_share_a_mix_across_expressions() {
+        // 1/2 is a target and also the input of 1/4: one mix(0, 1) serves both.
+        let half = Expr::parse("(mix (fluid 0.0 1) (fluid 1.0 1))").unwrap();
+        let quarter = Expr::parse("(mix (mix (fluid 0.0 1) (fluid 1.0 1)) (fluid 0.0 1))").unwrap();
+        let (graph, outputs) = Graph::from_exprs(&[half, quarter]);
+
+        // mix(0, 1), mix(1/2, 0) and the leaves 0 and 1 (leaves are always one node here;
+        // regularization splits them): 4 nodes, not the 5 of two separate graphs.
+        assert_eq!(graph.graph.node_count(), 4);
+        assert_eq!(outputs.len(), 2);
+        // The 1/2 output feeds the 1/4 mix.
+        assert!(graph.graph.contains_edge(outputs[0], outputs[1]));
     }
 
     #[test]

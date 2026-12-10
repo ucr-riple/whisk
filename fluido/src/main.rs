@@ -16,7 +16,8 @@ fn handle_args(args: Args) -> anyhow::Result<()> {
         "Starting to equality saturation, this will take ~{} seconds to finish.",
         args.time_limit
     );
-    let target_concentration = Concentration::from(args.target_concentration);
+    let target_concentrations: Vec<Concentration> =
+        args.target_concentration.iter().map(|&c| Concentration::from(c)).collect();
     let input_space = args
         .input_space
         .iter()
@@ -28,8 +29,30 @@ fn handle_args(args: Args) -> anyhow::Result<()> {
         .collect::<Vec<_>>();
     let config = Config::from(args);
 
+    if let [target_concentration] = target_concentrations.as_slice() {
+        return single_target(config, target_concentration.clone(), &input_space);
+    }
+
+    let design =
+        fluido_core::search_multi_target_mixer_design(config, &target_concentrations, &input_space)?;
+    for output in &design.outputs {
+        println!(
+            "target {} at node {}: {}",
+            output.concentration, output.node, output.mixer_expr
+        );
+    }
+    println!("joint cost: {} ({} mixes)", design.cost, design.mixes);
+    println!("mixer graph (not regularized):\n{}", design.mixer_graph_dot);
+    Ok(())
+}
+
+fn single_target(
+    config: Config,
+    target_concentration: Concentration,
+    input_space: &[Fluid],
+) -> anyhow::Result<()> {
     let mixer_design =
-        fluido_core::search_mixer_design(config, target_concentration, &input_space)?;
+        fluido_core::search_mixer_design(config, target_concentration, input_space)?;
 
     println!("best expr: {}", mixer_design.mixer_expr());
     println!("cost: {}", mixer_design.cost());

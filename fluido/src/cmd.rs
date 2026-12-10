@@ -4,9 +4,10 @@ use clap::Parser;
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
 pub struct Args {
-    /// Target concentration
-    #[arg(long)]
-    pub target_concentration: f64,
+    /// Target concentration. Repeat it to build one mixer graph that produces every target:
+    /// `--target-concentration 0.01953125 --target-concentration 0.12109375`
+    #[arg(long, required = true)]
+    pub target_concentration: Vec<f64>,
 
     /// Input space, intial concentrations at hand.
     /// example_input: `--input-space 0 --input-space 0.4`

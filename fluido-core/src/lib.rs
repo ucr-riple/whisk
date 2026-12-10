@@ -182,6 +182,73 @@ fn generate_interference_graph(
     Ok(interference_graph)
 }
 
+/// One target of a multi-target design.
+pub struct TargetOutput {
+    pub concentration: Concentration,
+    /// The target's expression; subexpressions it shares with other targets are spelled out in
+    /// full here but are one set of nodes in the mixer graph.
+    pub mixer_expr: String,
+    /// The mixer-graph node (DOT id) whose droplet is this target.
+    pub node: usize,
+}
+
+/// A single mixer graph that produces several target concentrations.
+pub struct MultiTargetDesign {
+    pub outputs: Vec<TargetOutput>,
+    /// Exact cost of building every target once, priced as `mixer_graph_dot` is built.
+    pub cost: f64,
+    pub mixes: u64,
+    /// The shared mixer graph, before regularization. Regularization (fluido-regularization)
+    /// still assumes one output: it keeps only the sink that reaches the most nodes and deletes
+    /// the rest, so it is not run on multi-target graphs yet.
+    pub mixer_graph_dot: String,
+}
+
+/// Searches one mixer graph that produces every concentration in `target_concentrations`,
+/// sharing intermediates between targets wherever that lowers the cost.
+pub fn search_multi_target_mixer_design(
+    config: Config,
+    target_concentrations: &[Concentration],
+    input_space: &[Fluid],
+) -> Result<MultiTargetDesign, FluidoError> {
+    // Equality saturation is the only generator.
+    let MixerGenerator::EqualitySaturation = config.generation.generator;
+    let sequence = fluido_generation::saturate_multi_with_cost(
+        target_concentrations,
+        config.generation.time_limit,
+        input_space,
+        config.cost,
+    )?;
+
+    let mixer_exprs: Vec<String> = sequence.best_exprs.iter().map(|e| format!("{e}")).collect();
+    let exprs = mixer_exprs
+        .iter()
+        .map(|expr| Expr::parse(expr))
+        .collect::<Result<Vec<_>, _>>()?;
+    let (graph, nodes) = Graph::from_exprs(&exprs);
+    let mixer_graph_dot = graph.dot();
+    if config.logging.show_mixer_graph {
+        println!("{mixer_graph_dot}");
+    }
+
+    let outputs = target_concentrations
+        .iter()
+        .zip(mixer_exprs)
+        .zip(nodes)
+        .map(|((concentration, mixer_expr), node)| TargetOutput {
+            concentration: concentration.clone(),
+            mixer_expr,
+            node: node.index(),
+        })
+        .collect();
+    Ok(MultiTargetDesign {
+        outputs,
+        cost: sequence.cost,
+        mixes: sequence.mixes,
+        mixer_graph_dot,
+    })
+}
+
 /// Searches a mixer design which is:
 ///  1- Valid in terms of the inputs it is using.
 ///  2- Uses minimum number of storage units. (IN-PROGRESS)

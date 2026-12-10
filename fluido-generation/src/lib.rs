@@ -358,20 +358,121 @@ pub fn saturate_with_cost(
     input_space: &[Fluid],
     cost: CostConfig,
 ) -> Result<Sequence, MixerGenerationError> {
-    let mut initial_egraph = EGraph::new(ArithmeticAnalysis);
-    // Volume is inert (all mixing is 1:1), so the starting volume is just a constant 1.0 and is
-    // never divided. This is what keeps the e-graph free of a volume dimension.
-    let target_node = format!("(fluid {} 1.0)", target_concentration)
+    let (egraph, targets) = saturate_targets(std::slice::from_ref(&target_concentration), time_limit)?;
+    let target = targets[0];
+
+    // DAG-aware extractor for every cost configuration: a mix used twice is one physical
+    // operation, and each candidate is priced exactly as the mixer graph will be built (see
+    // `GreedyDAGExtractor`).
+    let (best_expr, extracted_cost) = GreedyDAGExtractor::new(concentrations(input_space), cost)
+        .find_best(&egraph, target)
+        .ok_or(MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?;
+
+    // Non-finite cost means every extracted candidate relied on a concentration we don't have.
+    if !extracted_cost.is_finite() {
+        return Err(MixerGenerationError::NoValidMixerFound(
+            target_concentration,
+        ));
+    }
+
+    let best_expr_normalized_str = normalize_expr_by_min_volume(&best_expr);
+    let best_expr_normalized = best_expr_normalized_str
         .parse::<RecExpr<MixLang>>()
-        .map_err(|_| MixerGenerationError::FailedToParseTarget(target_concentration.clone()))?;
+        .map_err(|e| MixerGenerationError::SaturationError(e.to_string()))?;
 
-    let target = initial_egraph.add_expr(&target_node);
+    println!("{best_expr_normalized} cost {extracted_cost}");
+    let sequence = Sequence {
+        cost: extracted_cost,
+        best_expr: best_expr_normalized,
+    };
+    Ok(sequence)
+}
 
-    let input_space = input_space
+/// Saturates one e-graph seeded with every target and extracts a single shared design that
+/// builds all of them (see `GreedyDAGExtractor::find_best_multi`). An intermediate one target
+/// makes can feed another, and its cost is counted once per physical instance across the whole
+/// design, so the joint cost is at most the sum of the targets' separate costs.
+pub fn saturate_multi_with_cost(
+    target_concentrations: &[Concentration],
+    time_limit: u64,
+    input_space: &[Fluid],
+    cost: CostConfig,
+) -> Result<MultiSequence, MixerGenerationError> {
+    let (egraph, targets) = saturate_targets(target_concentrations, time_limit)?;
+    let unreachable = || {
+        // Name the first target that has no valid mixer on its own, or the first target if each
+        // is reachable alone (which can't happen: the joint design only adds to them).
+        let extractor = GreedyDAGExtractor::new(concentrations(input_space), cost);
+        let culprit = targets
+            .iter()
+            .position(|&t| extractor.find_best(&egraph, t).map_or(true, |(_, c)| !c.is_finite()))
+            .unwrap_or(0);
+        MixerGenerationError::NoValidMixerFound(target_concentrations[culprit].clone())
+    };
+
+    let design = GreedyDAGExtractor::new(concentrations(input_space), cost)
+        .find_best_multi(&egraph, &targets)
+        .ok_or_else(unreachable)?;
+    if !design.total.is_finite() {
+        return Err(unreachable());
+    }
+
+    let best_exprs = design
+        .exprs
+        .iter()
+        .map(|expr| {
+            normalize_expr_by_min_volume(expr)
+                .parse::<RecExpr<MixLang>>()
+                .map_err(|e| MixerGenerationError::SaturationError(e.to_string()))
+        })
+        .collect::<Result<Vec<_>, _>>()?;
+    for (target, expr) in target_concentrations.iter().zip(&best_exprs) {
+        println!("{target}: {expr}");
+    }
+    println!("joint cost {} ({} mixes)", design.total, design.mixes);
+    Ok(MultiSequence {
+        cost: design.total,
+        mixes: design.mixes,
+        best_exprs,
+    })
+}
+
+/// A shared design for several targets.
+pub struct MultiSequence {
+    /// Exact cost of building every target once from the shared design.
+    pub cost: f64,
+    /// Physical mix operations in the shared design.
+    pub mixes: u64,
+    /// One expression per target, in the order the targets were given. A subexpression shared
+    /// between targets is structurally identical in each, so building them into one graph with
+    /// shared nodes (`fluido_ir::graph::Graph::from_exprs`) reproduces the priced design.
+    pub best_exprs: Vec<RecExpr<MixLang>>,
+}
+
+fn concentrations(input_space: &[Fluid]) -> HashSet<Concentration> {
+    input_space
         .iter()
         .map(|fluid| fluid.concentration())
         .cloned()
-        .collect::<HashSet<_>>();
+        .collect()
+}
+
+/// Saturates one e-graph seeded with every target concentration and returns it with each
+/// target's e-class, in the order given.
+fn saturate_targets(
+    target_concentrations: &[Concentration],
+    time_limit: u64,
+) -> Result<(EGraph<MixLang, ArithmeticAnalysis>, Vec<Id>), MixerGenerationError> {
+    let mut initial_egraph = EGraph::new(ArithmeticAnalysis);
+    let mut targets = Vec::with_capacity(target_concentrations.len());
+    for target_concentration in target_concentrations {
+        // Volume is inert (all mixing is 1:1), so the starting volume is just a constant 1.0 and
+        // is never divided. This is what keeps the e-graph free of a volume dimension.
+        let target_node = format!("(fluid {} 1.0)", target_concentration)
+            .parse::<RecExpr<MixLang>>()
+            .map_err(|_| MixerGenerationError::FailedToParseTarget(target_concentration.clone()))?;
+        targets.push(initial_egraph.add_expr(&target_node));
+    }
 
     // Limits default to "effectively unlimited" so production runs are bounded only by
     // `time_limit`. For reproducing/iterating on bugs these can be capped via env vars so a
@@ -401,31 +502,9 @@ pub fn saturate_with_cost(
         eprintln!("dumped egraph to {path}");
     }
 
-    // DAG-aware extractor for every cost configuration: a mix used twice is one physical
-    // operation, and each candidate is priced exactly as the mixer graph will be built (see
-    // `GreedyDAGExtractor`).
-    let (best_expr, extracted_cost) = GreedyDAGExtractor::new(input_space, cost)
-        .find_best(&runner.egraph, target)
-        .ok_or(MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?;
-
-    // Non-finite cost means every extracted candidate relied on a concentration we don't have.
-    if !extracted_cost.is_finite() {
-        return Err(MixerGenerationError::NoValidMixerFound(
-            target_concentration,
-        ));
-    }
-
-    let best_expr_normalized_str = normalize_expr_by_min_volume(&best_expr);
-    let best_expr_normalized = best_expr_normalized_str
-        .parse::<RecExpr<MixLang>>()
-        .map_err(|e| MixerGenerationError::SaturationError(e.to_string()))?;
-
-    println!("{best_expr_normalized} cost {extracted_cost}");
-    let sequence = Sequence {
-        cost: extracted_cost,
-        best_expr: best_expr_normalized,
-    };
-    Ok(sequence)
+    let egraph = runner.egraph;
+    let targets = targets.into_iter().map(|t| egraph.find(t)).collect();
+    Ok((egraph, targets))
 }
 
 pub struct Sequence {
