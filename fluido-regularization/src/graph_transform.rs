@@ -57,6 +57,14 @@ pub fn apply_optimizations(
 }
 
 fn remove_unreachable_nodes(graph: &mut DiGraph<Node, String>) {
+    // A multi-target graph names its outputs: keep everything any of them needs.
+    let marked: Vec<NodeIndex> = graph.node_indices().filter(|&n| graph[n].is_output()).collect();
+    if !marked.is_empty() {
+        let reachable = collect_ancestors(graph, &marked);
+        graph.retain_nodes(|_, n| reachable.contains(&n));
+        return;
+    }
+
     // Find output node (no outgoing edges, most incoming dependencies)
     let outputs: Vec<NodeIndex> = graph
         .node_indices()
@@ -110,6 +118,18 @@ fn remove_unreachable_nodes(graph: &mut DiGraph<Node, String>) {
     // nodes one at a time from a snapshot of indices taken before any removal silently drops or
     // corrupts the wrong nodes once earlier removals have shifted things around.
     graph.retain_nodes(|_, n| reachable.contains(&n));
+}
+
+/// `roots` and every node they are made from.
+fn collect_ancestors(graph: &DiGraph<Node, String>, roots: &[NodeIndex]) -> HashSet<NodeIndex> {
+    let mut seen = HashSet::new();
+    let mut stack = roots.to_vec();
+    while let Some(node) = stack.pop() {
+        if seen.insert(node) {
+            stack.extend(graph.neighbors_directed(node, Direction::Incoming));
+        }
+    }
+    seen
 }
 
 fn apply_duplication(graph: &mut DiGraph<Node, String>, root: NodeIndex) {

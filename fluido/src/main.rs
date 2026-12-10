@@ -36,13 +36,10 @@ fn handle_args(args: Args) -> anyhow::Result<()> {
     let design =
         fluido_core::search_multi_target_mixer_design(config, &target_concentrations, &input_space)?;
     for output in &design.outputs {
-        println!(
-            "target {} at node {}: {}",
-            output.concentration, output.node, output.mixer_expr
-        );
+        println!("target {}: {}", output.concentration, output.mixer_expr);
     }
     println!("joint cost: {} ({} mixes)", design.cost, design.mixes);
-    println!("mixer graph (not regularized):\n{}", design.mixer_graph_dot);
+    println!("regularized mixer graph:\n{}", design.regularized_dot);
     Ok(())
 }
 

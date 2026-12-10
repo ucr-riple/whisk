@@ -188,20 +188,21 @@ pub struct TargetOutput {
     /// The target's expression; subexpressions it shares with other targets are spelled out in
     /// full here but are one set of nodes in the mixer graph.
     pub mixer_expr: String,
-    /// The mixer-graph node (DOT id) whose droplet is this target.
-    pub node: usize,
 }
 
 /// A single mixer graph that produces several target concentrations.
 pub struct MultiTargetDesign {
     pub outputs: Vec<TargetOutput>,
-    /// Exact cost of building every target once, priced as `mixer_graph_dot` is built.
+    /// Exact cost of building every target once, priced as `mixer_graph_dot` is built (before
+    /// regularization's storage-driven changes).
     pub cost: f64,
     pub mixes: u64,
-    /// The shared mixer graph, before regularization. Regularization (fluido-regularization)
-    /// still assumes one output: it keeps only the sink that reaches the most nodes and deletes
-    /// the rest, so it is not run on multi-target graphs yet.
+    /// The shared mixer graph before regularization. Each target's droplet goes to a node
+    /// labeled `output <concentration>`.
     pub mixer_graph_dot: String,
+    /// The mixer graph after regularization: a valid 1:1 mixing graph in which every mix feeds
+    /// at most two consumers and every dispense one, counting each output as a consumer.
+    pub regularized_dot: String,
 }
 
 /// Searches one mixer graph that produces every concentration in `target_concentrations`,
@@ -225,20 +226,28 @@ pub fn search_multi_target_mixer_design(
         .iter()
         .map(|expr| Expr::parse(expr))
         .collect::<Result<Vec<_>, _>>()?;
-    let (graph, nodes) = Graph::from_exprs(&exprs);
-    let mixer_graph_dot = graph.dot();
+    let targets: Vec<(Concentration, Expr)> =
+        target_concentrations.iter().cloned().zip(exprs).collect();
+    let mixer_graph_dot = Graph::from_targets(&targets).dot();
+    let regularized_dot = fluido_regularization::regularize_dot_with_config(
+        &mixer_graph_dot,
+        fluido_regularization::RegularizationConfig {
+            cost_params: config.cost,
+            ..Default::default()
+        },
+    )
+    .map_err(|e| IRGenerationError::ParseError(e.to_string()))?;
     if config.logging.show_mixer_graph {
         println!("{mixer_graph_dot}");
+        println!("{regularized_dot}");
     }
 
     let outputs = target_concentrations
         .iter()
         .zip(mixer_exprs)
-        .zip(nodes)
-        .map(|((concentration, mixer_expr), node)| TargetOutput {
+        .map(|(concentration, mixer_expr)| TargetOutput {
             concentration: concentration.clone(),
             mixer_expr,
-            node: node.index(),
         })
         .collect();
     Ok(MultiTargetDesign {
@@ -246,6 +255,7 @@ pub fn search_multi_target_mixer_design(
         cost: sequence.cost,
         mixes: sequence.mixes,
         mixer_graph_dot,
+        regularized_dot,
     })
 }
 

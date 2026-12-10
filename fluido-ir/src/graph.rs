@@ -1,4 +1,4 @@
-use fluido_types::expr::Expr;
+use fluido_types::{expr::Expr, fluid::Concentration};
 use petgraph::graph::{DiGraph, NodeIndex};
 use std::collections::HashMap;
 
@@ -6,6 +6,8 @@ pub struct Graph {
     graph: DiGraph<Expr, ()>,
     root: Option<NodeIndex>,
     memo: HashMap<Expr, NodeIndex>,
+    /// Target outputs: the node producing each target's droplet and the output node's label.
+    outputs: Vec<(NodeIndex, String)>,
 }
 
 impl AsRef<DiGraph<Expr, ()>> for Graph {
@@ -20,6 +22,7 @@ impl Graph {
             graph: DiGraph::new(),
             root: None,
             memo: HashMap::new(),
+            outputs: Vec::new(),
         }
     }
 
@@ -76,22 +79,43 @@ impl Graph {
         self.root
     }
 
-    /// One graph that builds every expression in `exprs`, with mix instances paired across all
-    /// of them exactly as within one (see `add_expr`): a subexpression used once by one target
-    /// and once by another is a single mix whose two droplets go one to each. Returns the graph
-    /// and, for each expression, the node that produces it. That node is not always a sink: a
-    /// target that another target is made from also feeds that target's mixes.
-    pub fn from_exprs(exprs: &[Expr]) -> (Self, Vec<NodeIndex>) {
+    /// One graph that builds every target, with mix instances paired across all of them exactly
+    /// as within one (see `add_expr`): a subexpression used once by one target and once by
+    /// another is a single mix whose two droplets go one to each.
+    ///
+    /// Each target's droplet goes to an explicit output node, labeled `output <concentration>`
+    /// in `dot`, so it counts against its producer's capacity like any other consumer: a target
+    /// that another target is made from uses both droplets of its mix. Regularization keeps every
+    /// output (see fluido-regularization).
+    pub fn from_targets(targets: &[(Concentration, Expr)]) -> Self {
         let mut wrapper = Graph::new();
         let mut usages = HashMap::new();
-        let outputs = exprs
-            .iter()
-            .map(|expr| wrapper.add_expr(expr, &mut usages))
-            .collect();
-        (wrapper, outputs)
+        for (concentration, expr) in targets {
+            let producer = wrapper.add_expr(expr, &mut usages);
+            wrapper.outputs.push((producer, format!("output {concentration}")));
+        }
+        wrapper
     }
 
     pub fn dot(&self) -> String {
+        let dot = self.expr_dot();
+        if self.outputs.is_empty() {
+            return dot;
+        }
+        // Output nodes are not expressions, so they are appended after the expression nodes.
+        let mut dot = dot.trim_end().strip_suffix('}').expect("dot ends with }").to_string();
+        let first = self.graph.node_count();
+        for (k, (_, label)) in self.outputs.iter().enumerate() {
+            dot += &format!("    {} [ label = {}]\n", first + k, label);
+        }
+        for (k, (producer, _)) in self.outputs.iter().enumerate() {
+            dot += &format!("    {} -> {} [ label = \"()\"]\n", producer.index(), first + k);
+        }
+        dot += "}\n";
+        dot
+    }
+
+    fn expr_dot(&self) -> String {
         format!(
             "{:?}",
             petgraph::dot::Dot::with_attr_getters(
@@ -178,14 +202,27 @@ mod tests {
         // 1/2 is a target and also the input of 1/4: one mix(0, 1) serves both.
         let half = Expr::parse("(mix (fluid 0.0 1) (fluid 1.0 1))").unwrap();
         let quarter = Expr::parse("(mix (mix (fluid 0.0 1) (fluid 1.0 1)) (fluid 0.0 1))").unwrap();
-        let (graph, outputs) = Graph::from_exprs(&[half, quarter]);
+        let graph = Graph::from_targets(&[
+            (Concentration::from(0.5), half),
+            (Concentration::from(0.25), quarter),
+        ]);
 
         // mix(0, 1), mix(1/2, 0) and the leaves 0 and 1 (leaves are always one node here;
         // regularization splits them): 4 nodes, not the 5 of two separate graphs.
         assert_eq!(graph.graph.node_count(), 4);
-        assert_eq!(outputs.len(), 2);
-        // The 1/2 output feeds the 1/4 mix.
-        assert!(graph.graph.contains_edge(outputs[0], outputs[1]));
+        let dot = graph.dot();
+        // Node 0 is mix(0, 1), the 1/2 target: one droplet to its output (node 4), the other to
+        // the 1/4 mix (node 3), whose droplet goes to the 1/4 output (node 5).
+        assert!(dot.contains("    4 [ label = output 0.5]
+"), "{dot}");
+        assert!(dot.contains("    5 [ label = output 0.25]
+"), "{dot}");
+        assert!(dot.contains("    0 -> 4 [ label = \"()\"]
+"), "{dot}");
+        assert!(dot.contains("    0 -> 3 [ label = \"()\"]
+"), "{dot}");
+        assert!(dot.contains("    3 -> 5 [ label = \"()\"]
+"), "{dot}");
     }
 
     #[test]

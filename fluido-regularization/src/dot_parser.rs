@@ -14,6 +14,14 @@ pub struct Node {
     pub label: String,
 }
 
+impl Node {
+    /// An explicit target output (`output <concentration>`), as multi-target mixer graphs have.
+    /// It consumes one droplet and produces nothing.
+    pub fn is_output(&self) -> bool {
+        self.label.starts_with("output")
+    }
+}
+
 #[derive(Debug, Clone)]
 pub struct Edge {
     pub from: usize,

@@ -558,3 +558,50 @@ fn storage_cost_unshares_only_when_the_saved_storage_pays_for_the_copy() {
     assert_eq!((mixes(&costly), reactants(&costly)), (7, 3), "storage cost 3 must un-share 1/2");
     assert_eq!(storage_bounds_dot(&costly).unwrap().measure(), 1);
 }
+
+/// A multi-target graph: 1/2 is a target, and it also feeds the 1/4 and 3/4 targets. With its
+/// output counted as a consumer, mix(0, 1) has three uses, so a second instance is needed, and
+/// every output must survive regularization (not just the one reaching the most nodes).
+#[test]
+fn every_output_is_kept_and_counts_as_a_consumer() {
+    let dot = r#"digraph {
+    0 [ label = mix]
+    1 [ label = (fluid 0.0 1.0)]
+    2 [ label = (fluid 1.0 1.0)]
+    3 [ label = mix]
+    4 [ label = mix]
+    5 [ label = output 0.5]
+    6 [ label = output 0.25]
+    7 [ label = output 0.75]
+    1 -> 0 [ label = "()"]
+    2 -> 0 [ label = "()"]
+    0 -> 3 [ label = "()"]
+    1 -> 3 [ label = "()"]
+    0 -> 4 [ label = "()"]
+    2 -> 4 [ label = "()"]
+    0 -> 5 [ label = "()"]
+    3 -> 6 [ label = "()"]
+    4 -> 7 [ label = "()"]
+}
+"#;
+    let parsed = parse(&regularize_dot(dot).unwrap());
+    let mut outputs: Vec<&str> = parsed
+        .labels
+        .values()
+        .filter(|l| l.starts_with("output"))
+        .map(String::as_str)
+        .collect();
+    outputs.sort();
+    assert_eq!(outputs, ["output 0.25", "output 0.5", "output 0.75"]);
+
+    let consumers = |n: usize| parsed.edges.iter().filter(|(from, _)| *from == n).count();
+    for (&id, label) in &parsed.labels {
+        match label.as_str() {
+            "mix" => assert!((1..=2).contains(&consumers(id)), "mix {id} feeds {}", consumers(id)),
+            l if l.starts_with("(fluid") => assert_eq!(consumers(id), 1, "dispense {id}"),
+            _ => assert_eq!(consumers(id), 0, "output {id}"),
+        }
+    }
+    let mixes = parsed.labels.values().filter(|l| *l == "mix").count();
+    assert_eq!(mixes, 4, "mix(0, 1) runs twice for its three droplets");
+}

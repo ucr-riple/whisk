@@ -92,18 +92,17 @@ pub fn compute_storage_units_topo(graph: &DiGraph<Node, String>) -> usize {
 /// DFS post-order (left-first) from the sink, unrolling shared nodes (DAG → tree),
 /// then find the peak number of simultaneously live virtual registers.
 pub fn compute_storage_units(graph: &DiGraph<Node, String>) -> usize {
-    let sink = match graph
-        .node_indices()
-        .find(|&n| graph.neighbors_directed(n, Direction::Outgoing).count() == 0)
-    {
-        Some(n) => n,
-        None => return 0,
-    };
+    let sinks = schedule_roots(graph);
+    if sinks.is_empty() {
+        return 0;
+    }
 
     // Generate linear IR via DFS; shared nodes are recompiled for each consumer.
     // None = leaf (Store), Some((lhs, rhs)) = Mix instruction.
     let mut schedule: Vec<Option<(usize, usize)>> = Vec::new();
-    dfs_compile(sink, graph, &mut schedule);
+    for sink in sinks {
+        dfs_compile(sink, graph, &mut schedule);
+    }
 
     let n = schedule.len();
     if n == 0 {
@@ -128,6 +127,20 @@ pub fn compute_storage_units(graph: &DiGraph<Node, String>) -> usize {
         .unwrap_or(0)
 }
 
+/// Where the DFS models start: every output of a multi-target graph, in order, or else the first
+/// node with no consumer (the target).
+fn schedule_roots(graph: &DiGraph<Node, String>) -> Vec<NodeIndex> {
+    let outputs: Vec<NodeIndex> = graph.node_indices().filter(|&n| graph[n].is_output()).collect();
+    if !outputs.is_empty() {
+        return outputs;
+    }
+    graph
+        .node_indices()
+        .find(|&n| graph.neighbors_directed(n, Direction::Outgoing).count() == 0)
+        .into_iter()
+        .collect()
+}
+
 fn dfs_compile(
     node: NodeIndex,
     graph: &DiGraph<Node, String>,
@@ -145,6 +158,10 @@ fn dfs_compile(
         slot
     } else {
         // Sort by node index for a deterministic left/right ordering
+        if graph[node].is_output() {
+            // An output just takes its producer's droplet.
+            return dfs_compile(inputs[0], graph, schedule);
+        }
         inputs.sort_by_key(|n| n.index());
         let lhs_slot = dfs_compile(inputs[0], graph, schedule);
         let rhs_slot = dfs_compile(inputs[1], graph, schedule);
@@ -198,6 +215,10 @@ fn dfs_compile_su(
         schedule.push(None);
         slot
     } else {
+        if graph[node].is_output() {
+            // An output just takes its producer's droplet.
+            return dfs_compile_su(inputs[0], graph, schedule, weight_memo);
+        }
         // Sort descending by weight so the heavier subtree is compiled first
         inputs.sort_by(|a, b| {
             subtree_weight(*b, graph, weight_memo).cmp(&subtree_weight(*a, graph, weight_memo))
@@ -212,17 +233,16 @@ fn dfs_compile_su(
 
 /// Compute storage units using Sethi-Ullman scheduling: heavier subtree first.
 pub fn compute_storage_units_su(graph: &DiGraph<Node, String>) -> usize {
-    let sink = match graph
-        .node_indices()
-        .find(|&n| graph.neighbors_directed(n, Direction::Outgoing).count() == 0)
-    {
-        Some(n) => n,
-        None => return 0,
-    };
+    let sinks = schedule_roots(graph);
+    if sinks.is_empty() {
+        return 0;
+    }
 
     let mut schedule: Vec<Option<(usize, usize)>> = Vec::new();
     let mut weight_memo: HashMap<NodeIndex, usize> = HashMap::new();
-    dfs_compile_su(sink, graph, &mut schedule, &mut weight_memo);
+    for sink in sinks {
+        dfs_compile_su(sink, graph, &mut schedule, &mut weight_memo);
+    }
 
     let n = schedule.len();
     if n == 0 {

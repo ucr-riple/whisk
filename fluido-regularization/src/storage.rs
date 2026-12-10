@@ -51,8 +51,10 @@ struct MixDag {
     inputs: Vec<Vec<usize>>,
     /// For each mix, the positions of the mixes consuming its droplets, one entry per droplet.
     consumers: Vec<Vec<usize>>,
-    /// Position of the mix with no mix consumer (the target), if there is exactly one.
-    sink: Option<usize>,
+    /// Positions of the mixes with no mix consumer: the target, or in a multi-target graph each
+    /// target that no other target is made from. Droplets sent to an output leave at once, so
+    /// they never wait in storage.
+    sinks: Vec<usize>,
 }
 
 impl MixDag {
@@ -76,8 +78,7 @@ impl MixDag {
             consumers[from].push(to);
         }
         let sinks: Vec<usize> = (0..mixes.len()).filter(|&m| consumers[m].is_empty()).collect();
-        let sink = (sinks.len() == 1).then(|| sinks[0]);
-        Self { mixes, inputs, consumers, sink }
+        Self { mixes, inputs, consumers, sinks }
     }
 
     fn len(&self) -> usize {
@@ -119,8 +120,10 @@ impl MixDag {
 /// - otherwise: the larger label (shared ancestry can let one input's work serve the other).
 ///
 /// A mix whose droplets feed two mixes also forces 1: only one of them can run next.
+///
+/// Every mix must be made, so the largest label anywhere is a bound. Labels never decrease from a
+/// mix to its consumers, so with one target this is the target's label.
 fn lower_bound(dag: &MixDag) -> usize {
-    let Some(sink) = dag.sink else { return 0 };
     let order = topological_order(dag);
     let mut label = vec![0; dag.len()];
     let mut ancestors: Vec<HashSet<usize>> = vec![HashSet::new(); dag.len()];
@@ -145,8 +148,11 @@ fn lower_bound(dag: &MixDag) -> usize {
         };
         ancestors[m] = own;
     }
+    if dag.len() == 0 {
+        return 0;
+    }
     let shared = dag.consumers.iter().any(|c| c.len() >= 2);
-    label[sink].max(usize::from(shared))
+    label.iter().copied().max().unwrap_or(0).max(usize::from(shared))
 }
 
 /// Kahn's algorithm, smallest position first.
@@ -169,10 +175,13 @@ fn topological_order(dag: &MixDag) -> Vec<usize> {
 
 /// Upper bound: the best peak among a few concrete orders.
 /// - Depth-first from the target, running the input with the larger label first (Sethi-Ullman),
-///   and the same with the smaller first. A shared mix runs once, at its first use.
+///   and the same with the smaller first. A shared mix runs once, at its first use. With several
+///   targets, they are built one after another, the one with the larger label first (or last).
 /// - OpenDropTranslator's own rule: the ready mix with the longest path to the target first.
 fn upper_bound(dag: &MixDag) -> usize {
-    let Some(sink) = dag.sink else { return 0 };
+    if dag.len() == 0 {
+        return 0;
+    }
     let mut label = vec![0; dag.len()];
     for &m in &topological_order(dag) {
         label[m] = match dag.inputs[m].as_slice() {
@@ -188,8 +197,14 @@ fn upper_bound(dag: &MixDag) -> usize {
     for heavier_first in [true, false] {
         let mut order = Vec::with_capacity(dag.len());
         let mut done = vec![false; dag.len()];
-        // Iterative postorder: (mix, inputs already pushed).
-        let mut stack = vec![(sink, false)];
+        // Iterative postorder: (mix, inputs already pushed). Like inputs, the sink to build first
+        // is pushed last.
+        let mut sinks = dag.sinks.clone();
+        sinks.sort_by_key(|&m| (label[m], m));
+        if !heavier_first {
+            sinks.reverse();
+        }
+        let mut stack: Vec<(usize, bool)> = sinks.into_iter().map(|m| (m, false)).collect();
         while let Some((m, expanded)) = stack.pop() {
             if expanded {
                 order.push(m);
