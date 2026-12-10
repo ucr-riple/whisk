@@ -190,11 +190,56 @@ pub struct TargetOutput {
     pub mixer_expr: String,
 }
 
+/// How a multi-target design was put together.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum MultiTargetStrategy {
+    /// One sub-DAG extracted for all targets together (`find_best_multi`): intermediates are
+    /// chosen to be shared.
+    Joint,
+    /// Each target's own best design, built into one graph: only structurally identical mixes
+    /// are shared.
+    Merged,
+}
+
+/// What a regularized mixer graph costs: its mixes, reactant dispenses and storage modules
+/// (the minimum peak over mix orders when known, else an achievable upper bound).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct GraphCost {
+    pub mixes: usize,
+    pub reactants: usize,
+    pub storage: usize,
+    pub total: f64,
+}
+
+/// Prices a regularized mixer graph under `cost`.
+pub fn regularized_cost(dot: &str, cost: &CostConfig) -> Result<GraphCost, FluidoError> {
+    let storage = fluido_regularization::storage_bounds_dot(dot)
+        .map_err(IRGenerationError::ParseError)?
+        .measure();
+    let (mut mixes, mut reactants) = (0, 0);
+    for line in dot.lines().filter(|line| !line.contains("->")) {
+        let Some((_, label)) = line.split_once("[ label = ") else {
+            continue;
+        };
+        let label = label.trim_end().trim_end_matches(']').trim_matches('"');
+        if label == "mix" {
+            mixes += 1;
+        } else if label.starts_with("(fluid 1.0 ") {
+            reactants += 1;
+        }
+    }
+    let total = mixes as f64 * cost.mixing_unit_cost
+        + reactants as f64 * cost.reactant_cost
+        + storage as f64 * cost.storage_unit_cost;
+    Ok(GraphCost { mixes, reactants, storage, total })
+}
+
 /// A single mixer graph that produces several target concentrations.
 pub struct MultiTargetDesign {
+    pub strategy: MultiTargetStrategy,
     pub outputs: Vec<TargetOutput>,
-    /// Exact cost of building every target once, priced as `mixer_graph_dot` is built (before
-    /// regularization's storage-driven changes).
+    /// Cost of the mixer graph before regularization: its mixes and reactant dispenses, priced
+    /// the way the extractor prices them (no storage).
     pub cost: f64,
     pub mixes: u64,
     /// The shared mixer graph before regularization. Each target's droplet goes to a node
@@ -203,15 +248,44 @@ pub struct MultiTargetDesign {
     /// The mixer graph after regularization: a valid 1:1 mixing graph in which every mix feeds
     /// at most two consumers and every dispense one, counting each output as a consumer.
     pub regularized_dot: String,
+    /// What `regularized_dot` costs, storage included.
+    pub regularized_cost: GraphCost,
 }
 
-/// Searches one mixer graph that produces every concentration in `target_concentrations`,
-/// sharing intermediates between targets wherever that lowers the cost.
+/// Searches one mixer graph that produces every concentration in `target_concentrations`:
+/// the cheaper, after regularization, of the joint and merged designs (see
+/// `multi_target_candidates`). On a tie the joint design is kept.
 pub fn search_multi_target_mixer_design(
     config: Config,
     target_concentrations: &[Concentration],
     input_space: &[Fluid],
 ) -> Result<MultiTargetDesign, FluidoError> {
+    let show = config.logging.show_mixer_graph;
+    let candidates = multi_target_candidates(config, target_concentrations, input_space)?;
+    let best = candidates
+        .into_iter()
+        .reduce(|best, next| {
+            if next.regularized_cost.total < best.regularized_cost.total {
+                next
+            } else {
+                best
+            }
+        })
+        .expect("two candidates");
+    if show {
+        println!("{}", best.mixer_graph_dot);
+        println!("{}", best.regularized_dot);
+    }
+    Ok(best)
+}
+
+/// Both multi-target designs, each built into one mixer graph and regularized: the joint
+/// design first, then the merged one. Both come from one saturated e-graph.
+pub fn multi_target_candidates(
+    config: Config,
+    target_concentrations: &[Concentration],
+    input_space: &[Fluid],
+) -> Result<Vec<MultiTargetDesign>, FluidoError> {
     // Equality saturation is the only generator.
     let MixerGenerator::EqualitySaturation = config.generation.generator;
     let sequence = fluido_generation::saturate_multi_with_cost(
@@ -220,27 +294,42 @@ pub fn search_multi_target_mixer_design(
         input_space,
         config.cost,
     )?;
+    [
+        (MultiTargetStrategy::Joint, &sequence.best_exprs),
+        (MultiTargetStrategy::Merged, &sequence.solo_exprs),
+    ]
+    .into_iter()
+    .map(|(strategy, exprs)| {
+        let mixer_exprs: Vec<String> = exprs.iter().map(|e| format!("{e}")).collect();
+        build_multi_target_design(strategy, target_concentrations, mixer_exprs, &config.cost)
+    })
+    .collect()
+}
 
-    let mixer_exprs: Vec<String> = sequence.best_exprs.iter().map(|e| format!("{e}")).collect();
+fn build_multi_target_design(
+    strategy: MultiTargetStrategy,
+    target_concentrations: &[Concentration],
+    mixer_exprs: Vec<String>,
+    cost: &CostConfig,
+) -> Result<MultiTargetDesign, FluidoError> {
     let exprs = mixer_exprs
         .iter()
         .map(|expr| Expr::parse(expr))
         .collect::<Result<Vec<_>, _>>()?;
     let targets: Vec<(Concentration, Expr)> =
         target_concentrations.iter().cloned().zip(exprs).collect();
-    let mixer_graph_dot = Graph::from_targets(&targets).dot();
+    let graph = Graph::from_targets(&targets);
+    let (graph_cost, mixes) = graph.price(cost);
+    let mixer_graph_dot = graph.dot();
     let regularized_dot = fluido_regularization::regularize_dot_with_config(
         &mixer_graph_dot,
         fluido_regularization::RegularizationConfig {
-            cost_params: config.cost,
+            cost_params: *cost,
             ..Default::default()
         },
     )
     .map_err(|e| IRGenerationError::ParseError(e.to_string()))?;
-    if config.logging.show_mixer_graph {
-        println!("{mixer_graph_dot}");
-        println!("{regularized_dot}");
-    }
+    let regularized_cost = regularized_cost(&regularized_dot, cost)?;
 
     let outputs = target_concentrations
         .iter()
@@ -251,11 +340,13 @@ pub fn search_multi_target_mixer_design(
         })
         .collect();
     Ok(MultiTargetDesign {
+        strategy,
         outputs,
-        cost: sequence.cost,
-        mixes: sequence.mixes,
+        cost: graph_cost,
+        mixes,
         mixer_graph_dot,
         regularized_dot,
+        regularized_cost,
     })
 }
 

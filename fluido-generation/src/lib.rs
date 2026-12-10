@@ -417,15 +417,26 @@ pub fn saturate_multi_with_cost(
         return Err(unreachable());
     }
 
-    let best_exprs = design
-        .exprs
+    // Each target's own best design on the same e-graph, for the merged alternative (see
+    // `MultiSequence::solo_exprs`). Every target has one: the joint design found one for each.
+    let extractor = GreedyDAGExtractor::new(concentrations(input_space), cost);
+    let solo_exprs = targets
         .iter()
-        .map(|expr| {
-            normalize_expr_by_min_volume(expr)
-                .parse::<RecExpr<MixLang>>()
-                .map_err(|e| MixerGenerationError::SaturationError(e.to_string()))
-        })
+        .map(|&t| extractor.find_best(&egraph, t).ok_or_else(unreachable).map(|(e, _)| e))
         .collect::<Result<Vec<_>, _>>()?;
+
+    let normalize = |exprs: &[RecExpr<MixLang>]| {
+        exprs
+            .iter()
+            .map(|expr| {
+                normalize_expr_by_min_volume(expr)
+                    .parse::<RecExpr<MixLang>>()
+                    .map_err(|e| MixerGenerationError::SaturationError(e.to_string()))
+            })
+            .collect::<Result<Vec<_>, _>>()
+    };
+    let best_exprs = normalize(&design.exprs)?;
+    let solo_exprs = normalize(&solo_exprs)?;
     for (target, expr) in target_concentrations.iter().zip(&best_exprs) {
         println!("{target}: {expr}");
     }
@@ -434,6 +445,7 @@ pub fn saturate_multi_with_cost(
         cost: design.total,
         mixes: design.mixes,
         best_exprs,
+        solo_exprs,
     })
 }
 
@@ -445,8 +457,13 @@ pub struct MultiSequence {
     pub mixes: u64,
     /// One expression per target, in the order the targets were given. A subexpression shared
     /// between targets is structurally identical in each, so building them into one graph with
-    /// shared nodes (`fluido_ir::graph::Graph::from_exprs`) reproduces the priced design.
+    /// shared nodes (`fluido_ir::graph::Graph::from_targets`) reproduces the priced design.
     pub best_exprs: Vec<RecExpr<MixLang>>,
+    /// Each target's best design on its own, from the same e-graph. Built into one graph, mixes
+    /// that are structurally identical across them are shared and their uses paired, which
+    /// never costs more than building them apart: ceil((a + b) / 2) <= ceil(a / 2) + ceil(b / 2).
+    /// So the better of this and `best_exprs` is never worse than separate designs.
+    pub solo_exprs: Vec<RecExpr<MixLang>>,
 }
 
 fn concentrations(input_space: &[Fluid]) -> HashSet<Concentration> {
@@ -532,4 +549,51 @@ pub fn leaf_concentrations(expr: &RecExpr<MixLang>) -> Vec<LimitedFloat> {
             _ => None,
         })
         .collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Compares the joint design with extracting each target alone on the same e-graph, over
+    /// pseudo-random sets of 2-3 targets k/256. Prints every set where the joint design costs
+    /// more than the separate ones together. Slow (real saturation), so ignored by default:
+    ///   cargo test --release -p fluido-generation joint_vs_separate -- --ignored --nocapture
+    #[test]
+    #[ignore]
+    fn joint_vs_separate() {
+        let sets: usize = env_usize("FLUIDO_JOINT_SETS").unwrap_or(30);
+        let input_space: HashSet<Concentration> =
+            [0.0, 1.0].map(Concentration::from).into_iter().collect();
+        let configs = [CostConfig::new(1.0, 1.0, 0.0), CostConfig::new(1.0, 0.0, 3.0), CostConfig::new(0.0, 1.0, 0.0)];
+        let mut seed: u64 = 0x9e3779b97f4a7c15;
+        let mut next = || {
+            seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            1 + (seed >> 33) % 255
+        };
+        let (mut worse, mut better, mut equal) = (0, 0, 0);
+        for _ in 0..sets {
+            let n = 2 + (next() % 2) as usize;
+            let targets: Vec<Concentration> =
+                (0..n).map(|_| Concentration::from(next() as f64 / 256.0)).collect();
+            let (egraph, roots) = saturate_targets(&targets, 2).unwrap();
+            for cost in configs {
+                let extractor = GreedyDAGExtractor::new(input_space.clone(), cost);
+                let separate: f64 =
+                    roots.iter().map(|&r| extractor.find_best(&egraph, r).unwrap().1).sum();
+                let joint = extractor.find_best_multi(&egraph, &roots).unwrap().total;
+                let names: Vec<String> = targets.iter().map(|t| t.to_string()).collect();
+                if joint > separate + 1e-9 {
+                    worse += 1;
+                    eprintln!("WORSE {names:?} {cost:?}: joint {joint} > separate {separate}");
+                } else if joint < separate - 1e-9 {
+                    better += 1;
+                } else {
+                    equal += 1;
+                }
+            }
+        }
+        eprintln!("joint better {better}, equal {equal}, worse {worse}");
+        assert_eq!(worse, 0);
+    }
 }

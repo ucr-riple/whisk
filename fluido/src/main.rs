@@ -38,7 +38,13 @@ fn handle_args(args: Args) -> anyhow::Result<()> {
     for output in &design.outputs {
         println!("target {}: {}", output.concentration, output.mixer_expr);
     }
+    let regularized = design.regularized_cost;
+    println!("strategy: {:?}", design.strategy);
     println!("joint cost: {} ({} mixes)", design.cost, design.mixes);
+    println!(
+        "regularized cost: {} ({} mixes, {} reactants, {} storage)",
+        regularized.total, regularized.mixes, regularized.reactants, regularized.storage
+    );
     println!("regularized mixer graph:\n{}", design.regularized_dot);
     Ok(())
 }

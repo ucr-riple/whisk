@@ -1,4 +1,5 @@
-use fluido_types::{expr::Expr, fluid::Concentration};
+use fluido_types::{cost::CostConfig, expr::Expr, fluid::Concentration};
+use petgraph::Direction;
 use petgraph::graph::{DiGraph, NodeIndex};
 use std::collections::HashMap;
 
@@ -95,6 +96,29 @@ impl Graph {
             wrapper.outputs.push((producer, format!("output {concentration}")));
         }
         wrapper
+    }
+
+    /// Cost of building this graph as it stands (before regularization), priced the way the
+    /// extractor prices a design: every mix node is one physical mix, and every use of a pure
+    /// reactant (concentration 1.0) leaf, by a mix or an output, is one dispense. Returns the
+    /// cost and the number of mixes.
+    pub fn price(&self, cost: &CostConfig) -> (f64, u64) {
+        let reactant = Concentration::from(1.0);
+        let mut mixes = 0;
+        let mut dispenses = 0;
+        for node in self.graph.node_indices() {
+            match &self.graph[node] {
+                Expr::Mix(_, _) => mixes += 1,
+                Expr::Fluid(fluid) if *fluid.concentration() == reactant => {
+                    let outputs = self.outputs.iter().filter(|(p, _)| *p == node).count();
+                    dispenses +=
+                        self.graph.edges_directed(node, Direction::Outgoing).count() + outputs;
+                }
+                _ => {}
+            }
+        }
+        let total = mixes as f64 * cost.mixing_unit_cost + dispenses as f64 * cost.reactant_cost;
+        (total, mixes)
     }
 
     pub fn dot(&self) -> String {
@@ -213,16 +237,32 @@ mod tests {
         let dot = graph.dot();
         // Node 0 is mix(0, 1), the 1/2 target: one droplet to its output (node 4), the other to
         // the 1/4 mix (node 3), whose droplet goes to the 1/4 output (node 5).
-        assert!(dot.contains("    4 [ label = output 0.5]
-"), "{dot}");
-        assert!(dot.contains("    5 [ label = output 0.25]
-"), "{dot}");
-        assert!(dot.contains("    0 -> 4 [ label = \"()\"]
-"), "{dot}");
-        assert!(dot.contains("    0 -> 3 [ label = \"()\"]
-"), "{dot}");
-        assert!(dot.contains("    3 -> 5 [ label = \"()\"]
-"), "{dot}");
+        assert!(dot.contains("    4 [ label = output 0.5]\n"), "{dot}");
+        assert!(dot.contains("    5 [ label = output 0.25]\n"), "{dot}");
+        assert!(dot.contains("    0 -> 4 [ label = \"()\"]\n"), "{dot}");
+        assert!(dot.contains("    0 -> 3 [ label = \"()\"]\n"), "{dot}");
+        assert!(dot.contains("    3 -> 5 [ label = \"()\"]\n"), "{dot}");
+        // As the extractor prices it: 2 mixes, and one mix(0, 1) run draws the reactant once.
+        assert_eq!(graph.price(&CostConfig::new(1.0, 1.0, 0.0)), (3.0, 2));
+    }
+
+    /// Built apart, 1/4 and 3/4 each run their own mix(0, 1); built together they share one
+    /// (one droplet each), so merging never costs more than building them separately.
+    #[test]
+    fn merging_shares_structurally_identical_mixes() {
+        let quarter = Expr::parse("(mix (mix (fluid 0.0 1) (fluid 1.0 1)) (fluid 0.0 1))").unwrap();
+        let three = Expr::parse("(mix (mix (fluid 0.0 1) (fluid 1.0 1)) (fluid 1.0 1))").unwrap();
+        let cost = CostConfig::new(1.0, 1.0, 0.0);
+        let alone = |c: f64, e: &Expr| {
+            Graph::from_targets(&[(Concentration::from(c), e.clone())]).price(&cost)
+        };
+        assert_eq!(alone(0.25, &quarter), (3.0, 2));
+        assert_eq!(alone(0.75, &three), (4.0, 2));
+        let merged = Graph::from_targets(&[
+            (Concentration::from(0.25), quarter),
+            (Concentration::from(0.75), three),
+        ]);
+        assert_eq!(merged.price(&cost), (5.0, 3));
     }
 
     #[test]
