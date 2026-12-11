@@ -4,6 +4,7 @@ mod dot_parser;
 mod graph_transform;
 mod interference;
 mod optimizer;
+mod split_error;
 mod storage;
 
 use dot_parser::{build_petgraph, parse_dot};
@@ -12,6 +13,7 @@ use graph_transform::{apply_optimizations, export_dot_graph};
 use optimizer::analyze_graph;
 
 pub use interference::StorageModel;
+pub use split_error::SplitError;
 pub use storage::StorageBounds;
 pub type CostParams = CostConfig;
 
@@ -19,6 +21,12 @@ pub type CostParams = CostConfig;
 /// graph needs when its mixes run one at a time. See `storage`.
 pub fn storage_bounds_dot(dot: &str) -> Result<StorageBounds, String> {
     Ok(storage::storage_bounds(&build_petgraph(&parse_dot(dot)?)))
+}
+
+/// How far splits unbalanced by at most `epsilon` can push each target of a mixer graph off its
+/// concentration. See `split_error`.
+pub fn split_errors_dot(dot: &str, epsilon: f64) -> Result<Vec<SplitError>, String> {
+    split_error::split_errors(&build_petgraph(&parse_dot(dot)?), epsilon)
 }
 
 #[derive(Debug, Clone)]
