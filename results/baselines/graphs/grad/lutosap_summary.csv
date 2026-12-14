@@ -1,0 +1,10 @@
+weights,set,chains,pair_fallbacks,mixes,samples,buffers
+mix,serial,1,0,8,1,8
+mix,linear,3,0,17,4,9
+mix,harmonic,3,0,25,4,11
+reactant,serial,1,0,8,1,8
+reactant,linear,3,0,24,5,10
+reactant,harmonic,3,0,25,4,11
+balanced,serial,1,0,8,1,8
+balanced,linear,3,0,24,5,10
+balanced,harmonic,3,0,25,4,11

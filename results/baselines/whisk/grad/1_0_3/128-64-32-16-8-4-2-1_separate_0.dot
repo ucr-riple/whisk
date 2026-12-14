@@ -1,0 +1,7 @@
+digraph {
+    0 [ label = "mix"]
+    1 [ label = "(fluid 1.0 1.0)"]
+    2 [ label = "(fluid 0.0 1.0)"]
+    1 -> 0 [ label = "()"]
+    2 -> 0 [ label = "()"]
+}
