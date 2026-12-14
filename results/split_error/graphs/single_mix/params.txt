@@ -1,0 +1,1 @@
+reactant_cost=0 storage_unit_cost=0 time_limit=5s mixing_unit_cost=1

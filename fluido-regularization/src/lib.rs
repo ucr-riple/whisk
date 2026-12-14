@@ -1,6 +1,7 @@
 #![allow(dead_code)]
 
 mod dot_parser;
+mod duplication;
 mod graph_transform;
 mod interference;
 mod optimizer;
@@ -13,7 +14,8 @@ use graph_transform::{apply_optimizations, export_dot_graph};
 use optimizer::analyze_graph;
 
 pub use interference::StorageModel;
-pub use split_error::SplitError;
+pub use duplication::{Duplication, DuplicationConfig, DuplicationOrder};
+pub use split_error::{ExpectedSplitError, SplitError, MEASURED_SPLIT_BIAS};
 pub use storage::StorageBounds;
 pub type CostParams = CostConfig;
 
@@ -27,6 +29,22 @@ pub fn storage_bounds_dot(dot: &str) -> Result<StorageBounds, String> {
 /// concentration. See `split_error`.
 pub fn split_errors_dot(dot: &str, epsilon: f64) -> Result<Vec<SplitError>, String> {
     split_error::split_errors(&build_petgraph(&parse_dot(dot)?), epsilon)
+}
+
+/// Mean error under random split errors drawn from `bias` (see `split_error`).
+pub fn expected_split_errors_dot(
+    dot: &str,
+    bias: &[(f64, u32)],
+    samples: usize,
+    tolerance: f64,
+    seed: u64,
+) -> Result<Vec<ExpectedSplitError>, String> {
+    split_error::expected_split_errors(&build_petgraph(&parse_dot(dot)?), bias, samples, tolerance, seed)
+}
+
+/// Duplicates mixes of a mixer graph against unbalanced splits. See `duplication`.
+pub fn duplicate_for_split_errors_dot(dot: &str, config: DuplicationConfig) -> Result<Duplication, String> {
+    duplication::duplicate_for_split_errors(dot, config)
 }
 
 #[derive(Debug, Clone)]

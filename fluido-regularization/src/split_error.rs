@@ -293,6 +293,143 @@ pub fn split_errors(graph: &DiGraph<Node, String>, epsilon: f64) -> Result<Vec<S
     Ok(results)
 }
 
+/// First-order sensitivity of every target (same order as `split_errors`) to the splits it
+/// depends on: (nominal concentration, l1, l2) as in `SplitError`, without the worst case.
+pub fn split_sensitivities(graph: &DiGraph<Node, String>) -> Result<Vec<(f64, f64, f64)>, String> {
+    let network = Network::new(graph)?;
+    let n = network.kind.len();
+    let mut delta = vec![0.0; n];
+    let mut concentration = vec![0.0; n];
+    let mut volume = vec![0.0; graph.edge_count()];
+    network.evaluate(&delta, &mut concentration, &mut volume);
+    let nominal = concentration.clone();
+    let mut results = Vec::new();
+    for target in network.targets() {
+        let (mut l1, mut l2) = (0.0, 0.0);
+        for m in network.splits_of(target) {
+            delta[m] = GRADIENT_STEP;
+            network.evaluate(&delta, &mut concentration, &mut volume);
+            let up = concentration[target];
+            delta[m] = -GRADIENT_STEP;
+            network.evaluate(&delta, &mut concentration, &mut volume);
+            let down = concentration[target];
+            delta[m] = 0.0;
+            let g: f64 = (up - down) / (2.0 * GRADIENT_STEP);
+            l1 += g.abs();
+            l2 += g * g;
+        }
+        results.push((nominal[target], l1, l2.sqrt()));
+    }
+    Ok(results)
+}
+
+/// Each target's error (same order as `split_errors`) when only mix `mix`'s split is off by
+/// `delta`.
+pub fn single_split_errors(
+    graph: &DiGraph<Node, String>,
+    mix: usize,
+    delta: f64,
+) -> Result<Vec<f64>, String> {
+    let network = Network::new(graph)?;
+    let n = network.kind.len();
+    let mut deltas = vec![0.0; n];
+    let mut concentration = vec![0.0; n];
+    let mut volume = vec![0.0; graph.edge_count()];
+    network.evaluate(&deltas, &mut concentration, &mut volume);
+    let nominal = concentration.clone();
+    deltas[mix] = delta;
+    network.evaluate(&deltas, &mut concentration, &mut volume);
+    Ok(network.targets().iter().map(|&t| (concentration[t] - nominal[t]).abs()).collect())
+}
+
+/// Measured split biases (Song et al., SASIMI 2019, as tabulated by Yoshida and Yamashita, IEICE
+/// 2023, Table 1): (|delta|, occurrences in 100,000 splits). The 6 splits above 0.05 count as 0.06.
+pub const MEASURED_SPLIT_BIAS: [(f64, u32); 7] = [
+    (0.00, 49_502),
+    (0.01, 32_256),
+    (0.02, 13_692),
+    (0.03, 3_784),
+    (0.04, 682),
+    (0.05, 78),
+    (0.06, 6),
+];
+
+/// The expected effect of random split errors on one target.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ExpectedSplitError {
+    pub concentration: f64,
+    /// Mean |concentration error| over the samples.
+    pub mean: f64,
+    /// Fraction of samples whose error stays under `tolerance`.
+    pub within: f64,
+}
+
+/// Monte Carlo: every split independently draws |delta| from `bias` (pairs of value and weight)
+/// and a random sign. Reports, per target (same order as `split_errors`), the mean absolute
+/// error and the fraction of `samples` runs within `tolerance`. Deterministic for a given `seed`.
+pub fn expected_split_errors(
+    graph: &DiGraph<Node, String>,
+    bias: &[(f64, u32)],
+    samples: usize,
+    tolerance: f64,
+    seed: u64,
+) -> Result<Vec<ExpectedSplitError>, String> {
+    let network = Network::new(graph)?;
+    let n = network.kind.len();
+    let mut delta = vec![0.0; n];
+    let mut concentration = vec![0.0; n];
+    let mut volume = vec![0.0; graph.edge_count()];
+    network.evaluate(&delta, &mut concentration, &mut volume);
+    let nominal = concentration.clone();
+    let targets = network.targets();
+    let mixes: Vec<usize> = (0..n).filter(|&m| matches!(network.kind[m], Kind::Mix)).collect();
+    let total: u64 = bias.iter().map(|&(_, w)| w as u64).sum();
+
+    let mut state = seed;
+    let mut next = || {
+        // splitmix64
+        state = state.wrapping_add(0x9e3779b97f4a7c15);
+        let mut z = state;
+        z = (z ^ (z >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94d049bb133111eb);
+        z ^ (z >> 31)
+    };
+    let mut sum = vec![0.0; targets.len()];
+    let mut within = vec![0usize; targets.len()];
+    for _ in 0..samples {
+        for &m in &mixes {
+            let r = next();
+            let mut pick = (r >> 1) % total;
+            let mut value = 0.0;
+            for &(v, w) in bias {
+                if pick < w as u64 {
+                    value = v;
+                    break;
+                }
+                pick -= w as u64;
+            }
+            delta[m] = if r & 1 == 1 { value } else { -value };
+        }
+        network.evaluate(&delta, &mut concentration, &mut volume);
+        for (i, &t) in targets.iter().enumerate() {
+            let e = (concentration[t] - nominal[t]).abs();
+            sum[i] += e;
+            if e < tolerance {
+                within[i] += 1;
+            }
+        }
+    }
+    Ok(targets
+        .iter()
+        .enumerate()
+        .map(|(i, &t)| ExpectedSplitError {
+            concentration: nominal[t],
+            mean: sum[i] / samples as f64,
+            within: within[i] as f64 / samples as f64,
+        })
+        .collect())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
