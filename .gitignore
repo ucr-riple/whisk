@@ -1,4 +1,5 @@
 /target
 **/*.z3-trace
-sweep_out/__pycache__/
+sweep_out
+__pycache__/
 results/baselines/*.log
