@@ -34,12 +34,13 @@ the REMIA multi-target extension above is the version Liu 2015 describes.
     python run.py generate <bench> lutosap
     python run.py measure                                 # graphs.csv, targets.csv
     cd .. && cargo run --release -p fluido-regularization --example storage_sweep -- \
-        results/baselines/storage.csv results/baselines/graphs results/baselines/whisk results/split_error/graphs
+        results/baselines/storage.csv results/baselines/graphs results/baselines/whisk
     cd baselines && python analyze.py                     # summary.md
 
-Whisk's own designs for `k5` and `grad` come from
-`FLUIDO_SETS_FILE=results/baselines/sets/<bench>.whisk FLUIDO_COSTS="0_1_0 1_1_0 1_0_3 1_0_0"
-multi_target_graphs results/baselines/whisk/<bench>`.
+Whisk's own designs (the three single-target sweeps and every multi-target bench and cost
+setting) come from `./scripts/rerun_whisk_designs.sh [jobs]`, run from the repository root after
+`cargo build --release -p fluido -p fluido-core --examples --bins`. It writes everything into
+`results/baselines/whisk/`; the split-error graphs under `results/split_error/` are not touched.
 
 ## Things to know when reading the numbers
 

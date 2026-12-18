@@ -1,0 +1,31 @@
+digraph {
+    0 [ label = "mix"]
+    1 [ label = "(fluid 1.0 1.0)"]
+    2 [ label = "mix"]
+    3 [ label = "mix"]
+    4 [ label = "mix"]
+    5 [ label = "mix"]
+    6 [ label = "(fluid 0.0 1.0)"]
+    7 [ label = "mix"]
+    8 [ label = "mix"]
+    9 [ label = "(fluid 1.0 1.0)"]
+    10 [ label = "(fluid 1.0 1.0)"]
+    9 -> 4 [ label = "()"]
+    6 -> 5 [ label = "()"]
+    2 -> 0 [ label = "()"]
+    5 -> 4 [ label = "()"]
+    4 -> 7 [ label = "()"]
+    5 -> 7 [ label = "()"]
+    4 -> 3 [ label = "()"]
+    7 -> 3 [ label = "()"]
+    7 -> 8 [ label = "()"]
+    3 -> 8 [ label = "()"]
+    3 -> 2 [ label = "()"]
+    8 -> 2 [ label = "()"]
+    1 -> 0 [ label = "()"]
+    10 -> 5 [ label = "()"]
+}
+
+best expr: (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))
+cost: 10
+storage-unit allocation skipped (rebuild with `--features regalloc` to enable z3).

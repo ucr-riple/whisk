@@ -1,0 +1,15 @@
+digraph {
+    0 [ label = "mix"]
+    1 [ label = "(fluid 1.0 1.0)"]
+    2 [ label = "mix"]
+    3 [ label = "(fluid 0.0 1.0)"]
+    4 [ label = "(fluid 1.0 1.0)"]
+    2 -> 0 [ label = "()"]
+    3 -> 2 [ label = "()"]
+    1 -> 0 [ label = "()"]
+    4 -> 2 [ label = "()"]
+}
+
+best expr: (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))
+cost: 4
+storage-unit allocation skipped (rebuild with `--features regalloc` to enable z3).

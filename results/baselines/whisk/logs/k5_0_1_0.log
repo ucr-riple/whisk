@@ -1,0 +1,936 @@
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 30
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9707299
+    Search:  (0.37) 0.35994689999999996
+    Apply:   (0.61) 0.5964980000000001
+    Rebuild: (0.01) 0.0142595
+
+(mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7773083
+    Search:  (0.38) 0.29732939999999997
+    Apply:   (0.60) 0.46714710000000004
+    Rebuild: (0.02) 0.012814599999999999
+
+(mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 0.0 1.0)) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 1.0872804999999999
+    Search:  (0.38) 0.4092301
+    Apply:   (0.61) 0.6585084999999999
+    Rebuild: (0.02) 0.0195215
+
+(mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 32
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9922110999999999
+    Search:  (0.37) 0.3715588
+    Apply:   (0.61) 0.6064974000000001
+    Rebuild: (0.01) 0.0141355
+
+(mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9653917000000001
+    Search:  (0.38) 0.36693659999999995
+    Apply:   (0.60) 0.5840405000000001
+    Rebuild: (0.01) 0.014393300000000001
+
+(mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) cost 4
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 24
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8288782
+    Search:  (0.38) 0.3170609
+    Apply:   (0.60) 0.49822769999999994
+    Rebuild: (0.02) 0.013570899999999999
+
+0.09375: (mix (fluid 0.0 1.0) (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (fluid 0.0 1.0))))
+0.30859375: (mix (mix (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (mix (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (fluid 0.0 1.0))) (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (fluid 0.0 1.0)))))
+0.34375: (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))
+0.07421875: (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (fluid 0.0 1.0)))
+0.8828125: (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))
+joint cost 4 (20 mixes)
+done results/baselines/whisk/k5/0_1_0 24-79-88-19-226
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 36
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8353003
+    Search:  (0.38) 0.31330359999999996
+    Apply:   (0.61) 0.5087486
+    Rebuild: (0.02) 0.013230299999999999
+
+(mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 0.0 1.0)) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 28
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8553409
+    Search:  (0.37) 0.31740519999999994
+    Apply:   (0.61) 0.5254340000000001
+    Rebuild: (0.01) 0.0124796
+
+(mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (fluid 0.0 1.0))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9033449
+    Search:  (0.37) 0.3336708
+    Apply:   (0.62) 0.55579
+    Rebuild: (0.02) 0.013867600000000002
+
+(mix (mix (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0)) (fluid 0.0 1.0))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 36
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8648994000000001
+    Search:  (0.36) 0.3133548
+    Apply:   (0.62) 0.5389337000000001
+    Rebuild: (0.01) 0.012592100000000002
+
+(mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))))) cost 5
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 31
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8430013
+    Search:  (0.38) 0.3227259
+    Apply:   (0.60) 0.5077018999999999
+    Rebuild: (0.01) 0.0125562
+
+(mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) cost 4
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8087812
+    Search:  (0.37) 0.29979419999999996
+    Apply:   (0.61) 0.4971268
+    Rebuild: (0.01) 0.011843800000000002
+
+0.0390625: (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (fluid 0.0 1.0))
+0.2421875: (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))
+0.16796875: (mix (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))
+0.9609375: (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (fluid 1.0 1.0))
+0.91015625: (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (fluid 1.0 1.0)) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))))
+joint cost 6 (20 mixes)
+done results/baselines/whisk/k5/0_1_0 10-62-43-246-233
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8525012
+    Search:  (0.35) 0.30069049999999997
+    Apply:   (0.63) 0.5387684
+    Rebuild: (0.02) 0.013023500000000002
+
+(mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 31
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7629444000000001
+    Search:  (0.38) 0.28630849999999997
+    Apply:   (0.61) 0.4643908
+    Rebuild: (0.02) 0.012225699999999999
+
+(mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 0.0 1.0))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7370447000000001
+    Search:  (0.37) 0.2708543
+    Apply:   (0.62) 0.4547253
+    Rebuild: (0.02) 0.011447700000000002
+
+(mix (mix (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.948257
+    Search:  (0.36) 0.33957919999999997
+    Apply:   (0.63) 0.5944486
+    Rebuild: (0.01) 0.0140576
+
+(mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))))) cost 3
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8419379
+    Search:  (0.37) 0.31439829999999996
+    Apply:   (0.61) 0.5150158
+    Rebuild: (0.01) 0.0125061
+
+(mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0))) (fluid 0.0 1.0))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 24
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7219201000000001
+    Search:  (0.37) 0.2706583
+    Apply:   (0.61) 0.4401364
+    Rebuild: (0.02) 0.011109800000000001
+
+0.6875: (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))
+0.08203125: (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0)))
+0.30078125: (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0)))
+0.81640625: (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0)))) (fluid 1.0 1.0))
+0.5546875: (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (mix (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0)))) (fluid 1.0 1.0)) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))))) (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0)))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))))
+joint cost 5 (23 mixes)
+done results/baselines/whisk/k5/0_1_0 176-21-77-209-142
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 33
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8759071999999999
+    Search:  (0.36) 0.31470270000000006
+    Apply:   (0.62) 0.5473651
+    Rebuild: (0.02) 0.0138074
+
+(mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9582101000000001
+    Search:  (0.36) 0.3452036
+    Apply:   (0.63) 0.5994054999999999
+    Rebuild: (0.01) 0.013576399999999999
+
+(mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 25
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7489368000000002
+    Search:  (0.37) 0.2754114
+    Apply:   (0.61) 0.4605784
+    Rebuild: (0.02) 0.0129289
+
+(mix (fluid 1.0 1.0) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0))) (fluid 0.0 1.0))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 37
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8445954
+    Search:  (0.36) 0.30262269999999997
+    Apply:   (0.63) 0.5286890000000001
+    Rebuild: (0.02) 0.013263099999999998
+
+(mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (fluid 0.0 1.0)) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 31
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9253384000000001
+    Search:  (0.35) 0.32045480000000004
+    Apply:   (0.64) 0.590202
+    Rebuild: (0.02) 0.0146601
+
+(mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)))))) cost 5
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 25
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8644731999999999
+    Search:  (0.34) 0.29294630000000005
+    Apply:   (0.65) 0.5588731
+    Rebuild: (0.01) 0.012637399999999998
+
+0.0625: (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))))
+0.65234375: (mix (mix (fluid 1.0 1.0) (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))))))
+0.55078125: (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))))))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))))) (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0))))
+0.02734375: (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (fluid 0.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (fluid 0.0 1.0)) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))))))) (fluid 0.0 1.0))
+0.91796875: (mix (fluid 1.0 1.0) (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 1.0 1.0)) (fluid 1.0 1.0)))
+joint cost 4 (23 mixes)
+done results/baselines/whisk/k5/0_1_0 16-167-141-7-235
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 30
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8630149999999998
+    Search:  (0.37) 0.31658020000000003
+    Apply:   (0.62) 0.5336673999999999
+    Rebuild: (0.01) 0.0127502
+
+(mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7876545
+    Search:  (0.36) 0.2864038
+    Apply:   (0.62) 0.48833879999999996
+    Rebuild: (0.02) 0.012894100000000002
+
+(mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 0.0 1.0)) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9498898
+    Search:  (0.36) 0.34521560000000007
+    Apply:   (0.62) 0.5911123
+    Rebuild: (0.01) 0.013542599999999998
+
+(mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 28
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9865865
+    Search:  (0.37) 0.3649023
+    Apply:   (0.61) 0.6042546
+    Rebuild: (0.02) 0.015847500000000004
+
+(mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 1.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 1.0 1.0)))) cost 3
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 32
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8848297000000002
+    Search:  (0.37) 0.32503379999999993
+    Apply:   (0.62) 0.5464547000000001
+    Rebuild: (0.02) 0.013323699999999999
+
+(mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) cost 4
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8975019000000001
+    Search:  (0.37) 0.32835300000000006
+    Apply:   (0.62) 0.5566937999999999
+    Rebuild: (0.01) 0.012436599999999999
+
+0.12109375: (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 1.0 1.0)))))
+0.1171875: (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))))
+0.6171875: (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 1.0 1.0)) (fluid 1.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 1.0 1.0)))))
+0.7265625: (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 1.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))))
+0.921875: (mix (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 1.0 1.0)) (fluid 1.0 1.0))
+joint cost 5 (19 mixes)
+done results/baselines/whisk/k5/0_1_0 31-30-158-186-236
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9913176
+    Search:  (0.31) 0.31019579999999997
+    Apply:   (0.67) 0.6673708
+    Rebuild: (0.01) 0.0137333
+
+(mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 36
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7737139999999999
+    Search:  (0.34) 0.2648223
+    Apply:   (0.64) 0.4950437
+    Rebuild: (0.02) 0.0138307
+
+(mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) (fluid 0.0 1.0))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 1.0217421000000002
+    Search:  (0.35) 0.3552574
+    Apply:   (0.64) 0.6492722
+    Rebuild: (0.02) 0.0171944
+
+(mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 25
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7118035999999998
+    Search:  (0.39) 0.27839220000000003
+    Apply:   (0.59) 0.42154269999999994
+    Rebuild: (0.02) 0.0118511
+
+(mix (mix (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (fluid 0.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (fluid 0.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0))))) (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (fluid 0.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0)))))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8339181999999999
+    Search:  (0.37) 0.3081963
+    Apply:   (0.62) 0.5131701000000001
+    Rebuild: (0.02) 0.0125337
+
+(mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 24
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7739954
+    Search:  (0.36) 0.28218439999999995
+    Apply:   (0.62) 0.47915329999999995
+    Rebuild: (0.02) 0.012640900000000002
+
+0.57421875: (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))))) (fluid 1.0 1.0))
+0.03515625: (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (fluid 0.0 1.0)))
+0.51953125: (mix (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))))) (fluid 1.0 1.0))
+0.41015625: (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))))) (fluid 1.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))))) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))))) (fluid 0.0 1.0))))
+0.1875: (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))))
+joint cost 3 (19 mixes)
+done results/baselines/whisk/k5/0_1_0 147-9-133-105-48
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8048188
+    Search:  (0.36) 0.2905617
+    Apply:   (0.62) 0.5021475
+    Rebuild: (0.02) 0.012092699999999996
+
+(mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)))) cost 3
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 32
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7699121
+    Search:  (0.38) 0.2891194
+    Apply:   (0.61) 0.4685001
+    Rebuild: (0.02) 0.0122741
+
+(mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 1.0583677
+    Search:  (0.35) 0.3732925
+    Apply:   (0.63) 0.6706277999999999
+    Rebuild: (0.01) 0.0144276
+
+(mix (mix (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7384567
+    Search:  (0.37) 0.27119400000000005
+    Apply:   (0.62) 0.4558256
+    Rebuild: (0.02) 0.011419300000000002
+
+(mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8271350000000001
+    Search:  (0.36) 0.2951473
+    Apply:   (0.63) 0.5201603000000001
+    Rebuild: (0.01) 0.011811499999999999
+
+(mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8796210999999999
+    Search:  (0.34) 0.29936830000000003
+    Apply:   (0.65) 0.5676701999999999
+    Rebuild: (0.01) 0.012564600000000002
+
+0.78125: (mix (fluid 1.0 1.0) (mix (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)))) (fluid 1.0 1.0)))
+0.06640625: (mix (mix (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)))) (fluid 0.0 1.0))
+0.171875: (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))
+0.109375: (mix (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) (fluid 0.0 1.0)))
+0.1875: (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))
+joint cost 3 (16 mixes)
+done results/baselines/whisk/k5/0_1_0 200-17-44-28-48
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 36
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7315715
+    Search:  (0.37) 0.26731710000000003
+    Apply:   (0.62) 0.45249940000000005
+    Rebuild: (0.02) 0.0117362
+
+(mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (fluid 0.0 1.0)) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8017732999999999
+    Search:  (0.37) 0.3003609
+    Apply:   (0.61) 0.4889778
+    Rebuild: (0.02) 0.0124188
+
+(mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 1.0 1.0)) (fluid 0.0 1.0))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 1.0 1.0))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 1.0 1.0)) (fluid 0.0 1.0)))) cost 3
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 28
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8144011000000001
+    Search:  (0.37) 0.30159050000000004
+    Apply:   (0.62) 0.5008956999999999
+    Rebuild: (0.01) 0.011898499999999998
+
+(mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) cost 3
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 30
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8611905
+    Search:  (0.37) 0.3226335999999999
+    Apply:   (0.61) 0.5254388
+    Rebuild: (0.02) 0.0131016
+
+(mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) cost 4
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 40
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7898456
+    Search:  (0.37) 0.293494
+    Apply:   (0.61) 0.4842559
+    Rebuild: (0.02) 0.0120767
+
+(mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) cost 7
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7562046
+    Search:  (0.37) 0.2766651
+    Apply:   (0.62) 0.4682636
+    Rebuild: (0.01) 0.011258100000000002
+
+0.03125: (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (fluid 0.0 1.0))
+0.67578125: (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))))
+0.78515625: (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))
+0.87890625: (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))))))
+0.98828125: (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))))
+joint cost 7 (20 mixes)
+done results/baselines/whisk/k5/0_1_0 8-173-201-225-253
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9340696999999999
+    Search:  (0.36) 0.3328927
+    Apply:   (0.63) 0.587934
+    Rebuild: (0.01) 0.0132249
+
+(mix (mix (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 1.0 1.0)) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 28
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7818832
+    Search:  (0.38) 0.29664009999999996
+    Apply:   (0.61) 0.4732789999999999
+    Rebuild: (0.02) 0.011946400000000001
+
+(mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) cost 3
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8374612
+    Search:  (0.36) 0.3002076
+    Apply:   (0.63) 0.5249738
+    Rebuild: (0.01) 0.012262899999999998
+
+(mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (fluid 0.0 1.0))) (fluid 1.0 1.0)) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 33
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7982085000000001
+    Search:  (0.37) 0.2944461
+    Apply:   (0.61) 0.48967040000000006
+    Rebuild: (0.02) 0.014074699999999999
+
+(mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 28
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 1.4172791999999999
+    Search:  (0.34) 0.48047329999999994
+    Apply:   (0.65) 0.9221462
+    Rebuild: (0.01) 0.014637999999999998
+
+(mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (fluid 1.0 1.0))) cost 3
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 25
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 2.2707001
+    Search:  (0.41) 0.9341381000000001
+    Apply:   (0.58) 1.3144552
+    Rebuild: (0.01) 0.0220877
+
+0.5234375: (mix (mix (mix (mix (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (fluid 1.0 1.0)) (mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (fluid 0.0 1.0)))))
+0.8046875: (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0)))
+0.62890625: (mix (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))
+0.0625: (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0))
+0.7578125: (mix (mix (mix (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (fluid 1.0 1.0))
+joint cost 5 (18 mixes)
+done results/baselines/whisk/k5/0_1_0 134-206-161-16-194
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 38
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 1.0595469999999998
+    Search:  (0.35) 0.3672317
+    Apply:   (0.64) 0.6754548
+    Rebuild: (0.02) 0.016837900000000003
+
+(mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) cost 6
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 34
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9867943
+    Search:  (0.35) 0.34798080000000003
+    Apply:   (0.63) 0.6239237
+    Rebuild: (0.02) 0.014857299999999999
+
+(mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)))))) cost 5
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9172551000000001
+    Search:  (0.36) 0.3316823
+    Apply:   (0.62) 0.5711118
+    Rebuild: (0.02) 0.014441699999999997
+
+(mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 1.4310052999999998
+    Search:  (0.38) 0.5422119
+    Apply:   (0.61) 0.8713221
+    Rebuild: (0.01) 0.017450299999999995
+
+(mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 1.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 28
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.94294
+    Search:  (0.37) 0.3455655
+    Apply:   (0.62) 0.5832447000000001
+    Rebuild: (0.01) 0.014112
+
+(mix (mix (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 25
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8919258
+    Search:  (0.37) 0.3294583
+    Apply:   (0.62) 0.5485553
+    Rebuild: (0.02) 0.013892900000000001
+
+0.9765625: (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (fluid 1.0 1.0))
+0.94921875: (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (fluid 1.0 1.0)) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))))
+0.21875: (mix (fluid 0.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))))
+0.6640625: (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))))
+0.203125: (mix (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))) (mix (mix (fluid 0.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))))) (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 1.0 1.0) (fluid 0.0 1.0)))))))))) (fluid 0.0 1.0))
+joint cost 7 (23 mixes)
+done results/baselines/whisk/k5/0_1_0 250-243-56-170-52
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8232889000000001
+    Search:  (0.37) 0.3029412
+    Apply:   (0.62) 0.507908
+    Rebuild: (0.02) 0.012421500000000002
+
+(mix (fluid 1.0 1.0) (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (fluid 0.0 1.0))) (fluid 0.0 1.0))) (fluid 0.0 1.0))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8488722
+    Search:  (0.36) 0.3093313999999999
+    Apply:   (0.62) 0.5277604
+    Rebuild: (0.01) 0.011764399999999998
+
+(mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7220977
+    Search:  (0.35) 0.255912
+    Apply:   (0.63) 0.4542256
+    Rebuild: (0.02) 0.011941800000000002
+
+(mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.6895675000000001
+    Search:  (0.37) 0.2521312
+    Apply:   (0.62) 0.4265551
+    Rebuild: (0.02) 0.010866099999999998
+
+(mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (fluid 0.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 25
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7075806
+    Search:  (0.37) 0.2652462
+    Apply:   (0.61) 0.4304972
+    Rebuild: (0.02) 0.0118213
+
+(mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 1.0 1.0))) (fluid 0.0 1.0)) (fluid 0.0 1.0))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 24
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.745981
+    Search:  (0.38) 0.2835304
+    Apply:   (0.60) 0.450615
+    Rebuild: (0.02) 0.0118174
+
+0.5703125: (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0)))) (fluid 1.0 1.0))
+0.63671875: (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 1.0 1.0)))
+0.11328125: (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (fluid 0.0 1.0)))
+0.31640625: (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (fluid 0.0 1.0))) (mix (mix (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (mix (fluid 0.0 1.0) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0)))) (fluid 1.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 1.0 1.0))) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (fluid 1.0 1.0)))))
+0.453125: (mix (mix (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0)))
+joint cost 4 (19 mixes)
+done results/baselines/whisk/k5/0_1_0 146-163-29-81-116
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 29
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.8565819
+    Search:  (0.35) 0.3026754
+    Apply:   (0.63) 0.540034
+    Rebuild: (0.02) 0.0138523
+
+(mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0))))) cost 4
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7969965
+    Search:  (0.37) 0.2965021
+    Apply:   (0.61) 0.4883629
+    Rebuild: (0.02) 0.0121136
+
+(mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) cost 3
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 26
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9830510999999998
+    Search:  (0.36) 0.3522182
+    Apply:   (0.63) 0.6162989
+    Rebuild: (0.01) 0.0145158
+
+(mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))) (mix (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))) (fluid 0.0 1.0))) (mix (mix (fluid 0.0 1.0) (fluid 1.0 1.0)) (fluid 0.0 1.0))))) cost 2
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 28
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 1.0490473999999999
+    Search:  (0.34) 0.3572869
+    Apply:   (0.64) 0.6670886
+    Rebuild: (0.02) 0.024652599999999993
+
+(mix (fluid 1.0 1.0) (mix (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (fluid 1.0 1.0) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) cost 3
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 27
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.7612203
+    Search:  (0.37) 0.2850216
+    Apply:   (0.61) 0.4642216
+    Rebuild: (0.02) 0.011961300000000001
+
+(mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (mix (mix (fluid 0.0 1.0) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))) (mix (fluid 0.0 1.0) (fluid 1.0 1.0))))) cost 1
+Runner report
+=============
+  Stop reason: Saturated
+  Iterations: 25
+  Egraph size: 35021 nodes, 514 classes, 35021 memo
+  Rebuilds: 0
+  Total time: 0.9732195
+    Search:  (0.36) 0.35219280000000003
+    Apply:   (0.62) 0.6062131
+    Rebuild: (0.02) 0.0146385
+
+0.8984375: (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))))
+0.6953125: (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))
+0.61328125: (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))))
+0.73828125: (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))))))
+0.21875: (mix (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) (mix (fluid 0.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) (mix (fluid 0.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (fluid 1.0 1.0) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0))))) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (fluid 0.0 1.0)) (mix (mix (fluid 1.0 1.0) (fluid 0.0 1.0)) (fluid 0.0 1.0)))))))))) (fluid 0.0 1.0))
+joint cost 5 (23 mixes)
+done results/baselines/whisk/k5/0_1_0 230-178-157-189-56

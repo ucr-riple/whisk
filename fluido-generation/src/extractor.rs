@@ -94,9 +94,10 @@ impl GreedyDAGExtractor {
         let parents = parents_of(egraph);
         let best = self.search(egraph, &parents, &Base::default());
         let solution = best.get(&root)?;
+        let (choices, total, _) = self.refine(egraph, &parents, &[root], solution.choices.clone());
         let mut expr = RecExpr::default();
-        build_expression(egraph, root, &solution.choices, &mut expr, &mut HashMap::new());
-        Some((expr, solution.total))
+        build_expression(egraph, root, &choices, &mut expr, &mut HashMap::new());
+        Some((expr, total))
     }
 
     /// Extracts one sub-DAG that builds every root, priced jointly: an intermediate used by
@@ -162,17 +163,159 @@ impl GreedyDAGExtractor {
             }
         }
 
-        let (per_target, total, mixes) = best?;
+        let (per_target, _, _) = best?;
+        // The per-target maps agree on every class they share, so they merge into one design.
+        let mut choices = HashMap::new();
+        for target in &per_target {
+            choices.extend(target.iter().map(|(&class, &node)| (class, node)));
+        }
+        let (choices, total, mixes) = self.refine(egraph, &parents, &roots, choices);
         let exprs = roots
             .iter()
-            .zip(&per_target)
-            .map(|(&root, choices)| {
+            .map(|&root| {
                 let mut expr = RecExpr::default();
-                build_expression(egraph, root, choices, &mut expr, &mut HashMap::new());
+                build_expression(egraph, root, &choices, &mut expr, &mut HashMap::new());
                 expr
             })
             .collect();
         Some(MultiDesign { exprs, total, mixes })
+    }
+
+    /// Local search over a finished design, for what the bottom-up search can't see: a child
+    /// whose cheapest design on its own is not the one that fits the rest of the design.
+    ///
+    /// The search keeps one best sub-design per e-class and combines children's sub-designs as
+    /// they are. For 84/256 the optimum is mix(1/2, 5/32) with 1 reactant: it needs the 5/32
+    /// sub-design that is built from the spare droplets of 1/4 and 1/8 and leaves the second 1/2
+    /// droplet for the root. That is not the 5/32 sub-design the search stores, so the root came
+    /// out at 2 reactants even though the whole optimum is in the e-graph.
+    ///
+    /// Each round swaps one e-node of the design for another e-node of the same class, with
+    /// children built for the context they land in, prices every swap exactly over the whole
+    /// design (sub-designs it no longer uses drop out), and keeps the best strictly better one.
+    /// Children come from searches run on top of part of the design, which price every e-class by
+    /// what it adds to that part, so droplets it makes and leaves unused are free:
+    /// - all of the design pinned: both children of the swapped-in e-node built from it;
+    /// - only the sub-design of one class x of the design pinned: for an e-node mix(x, y), y built
+    ///   from it. This is the one that finds 84/256: the old root's branch is about to drop out,
+    ///   so 5/32 must be priced against 1/2's sub-design alone, not against the whole old design
+    ///   (where the old branch already uses the spare 1/8 droplet).
+    /// Rounds repeat until no swap improves (total, mixes), so this terminates and never returns
+    /// a worse design than it was given.
+    fn refine(
+        &self,
+        egraph: &EGraph,
+        parents: &HashMap<Id, Vec<Id>>,
+        roots: &[Id],
+        mut choices: HashMap<Id, usize>,
+    ) -> (HashMap<Id, usize>, f64, u64) {
+        let empty = HashMap::new();
+        loop {
+            let (total, mixes, reachable) = self.price(egraph, roots, &choices, &empty);
+            choices.retain(|class, _| reachable.contains(class));
+            if !total.is_finite() {
+                return (choices, total, mixes);
+            }
+            let base = Base { choices: choices.clone(), roots: roots.to_vec(), total, mixes };
+            let given = self.search(egraph, parents, &base);
+            // For each mix class x of the design: every class priced on top of x's sub-design.
+            let mut given_by: HashMap<Id, HashMap<Id, Solution>> = HashMap::new();
+            for &x in &reachable {
+                if !matches!(egraph[x].nodes[choices[&x]], MixLang::Mix(_)) {
+                    continue;
+                }
+                let (_, _, closure) = self.price(egraph, &[x], &choices, &empty);
+                let pinned: HashMap<Id, usize> =
+                    closure.iter().map(|&class| (class, choices[&class])).collect();
+                let (t, m, _) = self.price(egraph, &[x], &pinned, &empty);
+                let base = Base { choices: pinned, roots: vec![x], total: t, mixes: m };
+                given_by.insert(x, self.search(egraph, parents, &base));
+            }
+
+            // Parents of each class within the design, to find which classes reach a given one.
+            let mut design_parents: HashMap<Id, Vec<Id>> = HashMap::new();
+            for (&class, &node) in &choices {
+                for &child in egraph[class].nodes[node].children() {
+                    design_parents.entry(egraph.find(child)).or_default().push(class);
+                }
+            }
+
+            let mut classes: Vec<Id> = choices.keys().copied().collect();
+            classes.sort();
+            let mut best: Option<(HashMap<Id, usize>, f64, u64)> = None;
+            for class in classes {
+                // The swapped-in children must not reach `class` or any class above it in the
+                // design: that would close a cycle.
+                let mut above: HashSet<Id> = HashSet::from([class]);
+                let mut stack = vec![class];
+                while let Some(c) = stack.pop() {
+                    for &p in design_parents.get(&c).into_iter().flatten() {
+                        if above.insert(p) {
+                            stack.push(p);
+                        }
+                    }
+                }
+                for (index, node) in egraph[class].nodes.iter().enumerate() {
+                    if index == choices[&class] || !matches!(node, MixLang::Mix(_)) {
+                        continue;
+                    }
+                    let children: Vec<Id> =
+                        node.children().iter().map(|&child| egraph.find(child)).collect();
+                    if children.iter().any(|child| above.contains(child)) {
+                        continue;
+                    }
+                    // Where each child comes from: the whole-design search, or for a child next
+                    // to a design class x, the search on top of x's sub-design.
+                    let mut sources: Vec<[&HashMap<Id, Solution>; 2]> = vec![[&given, &given]];
+                    for (slot, anchor) in children.iter().enumerate() {
+                        if let Some(by) = given_by.get(anchor) {
+                            let mut pair = [&given, &given];
+                            pair[1 - slot] = by;
+                            sources.push(pair);
+                        }
+                    }
+                    for source in sources {
+                        let mut candidate = choices.clone();
+                        candidate.insert(class, index);
+                        let mut valid = true;
+                        for (slot, &child) in children.iter().enumerate() {
+                            if choices.contains_key(&child) {
+                                continue;
+                            }
+                            match source[slot].get(&child) {
+                                Some(solution)
+                                    if solution.total.is_finite()
+                                        && !solution.choices.keys().any(|c| above.contains(c)) =>
+                                {
+                                    // The solution's choices win: it is closed and avoids every
+                                    // class above the swap, so it adds no cycle. Design classes
+                                    // it changes are re-priced exactly below with the rest.
+                                    for (&c, &n) in &solution.choices {
+                                        candidate.insert(c, n);
+                                    }
+                                }
+                                _ => {
+                                    valid = false;
+                                    break;
+                                }
+                            }
+                        }
+                        if !valid {
+                            continue;
+                        }
+                        let (t, m, _) = self.price(egraph, roots, &candidate, &empty);
+                        let (bt, bm) = best.as_ref().map_or((total, mixes), |&(_, t, m)| (t, m));
+                        if t < bt || (t == bt && m < bm) {
+                            best = Some((candidate, t, m));
+                        }
+                    }
+                }
+            }
+            match best {
+                Some((candidate, _, _)) => choices = candidate,
+                None => return (choices, total, mixes),
+            }
+        }
     }
 
     /// The base for re-extracting `roots[skip]`: every other target that has a design so far.

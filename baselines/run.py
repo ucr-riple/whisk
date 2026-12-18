@@ -32,7 +32,6 @@ OUT = os.path.join(ROOT, "results", "baselines")
 SETS = os.path.join(OUT, "sets")
 GRAPHS = os.path.join(OUT, "graphs")
 WHISK_MULTI = os.path.join(ROOT, "results", "split_error", "graphs", "multi")
-WHISK_SINGLE = os.path.join(ROOT, "results", "split_error", "graphs")
 sys.path.insert(0, HERE)
 
 from graph import Graph  # noqa: E402
@@ -172,17 +171,18 @@ def designs():
             for fn in sorted(os.listdir(mdir)):
                 if fn.endswith(".dot") or (fn.endswith(".json") and not fn.endswith(".info.json")):
                     yield bench, method, fn.rsplit(".", 1)[0], [os.path.join(mdir, fn)]
-    # Whisk single-target sweeps.
+    # Whisk designs, all from scripts/rerun_whisk_designs.sh. Single-target sweeps first.
+    extra = os.path.join(OUT, "whisk")
     for sub, cost in (("single_mix", "1_0_0"), ("single_reactant", "0_1_0"), ("single_balanced", "1_1_1")):
-        d = os.path.join(WHISK_SINGLE, sub)
+        d = os.path.join(extra, sub)
         if os.path.isdir(d):
             for i in range(1, 256):
                 yield "single", f"whisk_{cost}", str(i), [os.path.join(d, f"target_{i}.dot")]
-    # Whisk multi-target designs (s23 from the saved split-error graphs, others from WHISK_EXTRA).
-    sources = [("s23", WHISK_MULTI)]
-    extra = os.path.join(OUT, "whisk")
+    # Whisk multi-target designs, one folder per bench.
+    sources = []
     if os.path.isdir(extra):
-        sources += [(b, os.path.join(extra, b)) for b in sorted(os.listdir(extra))]
+        sources = [(b, os.path.join(extra, b)) for b in sorted(os.listdir(extra))
+                   if b in ("s23", "k5", "grad")]
     for bench, root in sources:
         for cost in sorted(os.listdir(root)):
             cdir = os.path.join(root, cost)

@@ -596,4 +596,48 @@ mod tests {
         eprintln!("joint better {better}, equal {equal}, worse {worse}");
         assert_eq!(worse, 0);
     }
+
+    /// Targets where the extractor used to need one reactant droplet more than the optimum (NFM
+    /// and LUTOSAP agree on it) although the optimum is in the saturated e-graph. Checks both
+    /// halves of that: every grid split mix(a, 2j - a) of every concentration j/256 is in the
+    /// e-graph, so the rewrite rules cover every 1:1 design on the grid, and the extractor now
+    /// finds the 1-reactant design. Slow (real saturation and refinement), so ignored by default:
+    ///   cargo test --release -p fluido-generation sample_optimum -- --ignored --nocapture
+    #[test]
+    #[ignore]
+    fn rewrite_space_is_complete_and_sample_optimum_is_found() {
+        let input_space: HashSet<Concentration> =
+            [0.0, 1.0].map(Concentration::from).into_iter().collect();
+        for k in [67u32, 70, 71, 73, 77, 78, 81, 82, 83, 84, 85] {
+            let target = Concentration::from(k as f64 / 256.0);
+            let (egraph, roots) = saturate_targets(&[target], 5).unwrap();
+            let conc = |id: Id| match &egraph[id].data {
+                ArithmeticAnalysisPayload::Fluid(f) => Some(f.concentration().wrapped as u32),
+                _ => None,
+            };
+            let mut pairs: std::collections::HashMap<u32, HashSet<(u32, u32)>> = Default::default();
+            for class in egraph.classes() {
+                let Some(j) = conc(class.id) else { continue };
+                for node in &class.nodes {
+                    if let MixLang::Mix([a, b]) = node {
+                        let (a, b) = (conc(*a).unwrap(), conc(*b).unwrap());
+                        pairs.entry(j).or_default().insert((a.min(b), a.max(b)));
+                    }
+                }
+            }
+            for j in 0..=256u32 {
+                for a in (2 * j).saturating_sub(256)..=j {
+                    assert!(
+                        pairs.get(&j).map_or(false, |p| p.contains(&(a, 2 * j - a))),
+                        "{k}/256: mix({a}, {}) for {j}/256 is not in the e-graph",
+                        2 * j - a
+                    );
+                }
+            }
+            let (best, cost) = GreedyDAGExtractor::new(input_space.clone(), CostConfig::new(0.0, 1.0, 0.0))
+                .find_best(&egraph, roots[0])
+                .unwrap();
+            assert_eq!(cost, 1.0, "{k}/256: extracted {best}");
+        }
+    }
 }

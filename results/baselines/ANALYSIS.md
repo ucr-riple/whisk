@@ -19,38 +19,59 @@ Averages per design; mixes / sample droplets.
 | LUTOSAP balanced (Shao 2017) | 7.03 / 2.24 | 10.35 / 3.91 | 22.92 / 8.42 |
 | NFM / Flow ILP, 300 s | 7.03 / 2.24 | 9.30 / 3.26 | 18.08 / 5.25 |
 | XNFM, 1 extra layer, 300 s | | 11.83 / 3.96 | 25.08 / 8.42 |
-| Whisk joint 1/0/0 | 7.03 / 2.98 | 10.13 / 3.96 | 17.17 / 6.67 |
-| Whisk joint 0/1/0 | 7.05 / 2.29 | 10.83 / 3.30 | 20.25 / 4.83 |
-| Whisk joint 1/1/0 | 7.04 / 2.30 | 10.17 / 3.48 | 18.00 / 5.67 |
+| Whisk joint 1/0/0 | 7.03 / 2.98 | 10.09 / 3.96 | 17.08 / 6.67 |
+| Whisk joint 0/1/0 | 7.03 / 2.25 | 10.74 / 3.26 | 20.25 / 4.83 |
+| Whisk joint 1/1/0 | 7.03 / 2.25 | 10.04 / 3.43 | 17.75 / 5.50 |
+
+Whisk rows are from the extractor with the refinement pass (2026-12-17, see below). The single
+column of the 1/1/0 row is the 1/1/1 sweep.
 
 - Whisk joint beats every heuristic multi-target method (RSM, MTC, REMIA, LUTOSAP) on its own
-  objective, and the margin grows with the number of targets: at 5 targets 1/0/0 uses 6.7 fewer
-  mixes than RSM, 7.3 fewer than MTC and 5.8 fewer than LUTOSAP; 0/1/0 uses 3.7 fewer sample
+  objective, and the margin grows with the number of targets: at 5 targets 1/0/0 uses 6.8 fewer
+  mixes than RSM, 7.3 fewer than MTC and 5.9 fewer than LUTOSAP; 0/1/0 uses 3.7 fewer sample
   droplets than REMIA.
 - The ILPs are the only real competitors. NFM hit the 300 s limit on 8/23 and 8/12 sets, XNFM on
   16/23 and 12/12, so their multi-target rows are best-found designs. XNFM's search space contains
   NFM's, so its worse numbers are only the time limit.
-- Where the comparison is against proven optima, Whisk is not optimal:
+- Where the comparison is against proven optima, Whisk is close but not always optimal:
   - Single targets: Whisk 1/0/0 matches LUTOSAP's mix optimum on all 255. Whisk 0/1/0 uses one
-    more sample droplet than the optimum (NFM and LUTOSAP agree) on 13/255 targets (67, 70, 71,
-    73, 77, 78, 81-85, 169, 235). For 84/256 the optimum is
-    mix(1/2, mix(1/8, mix(1/4, 1/8))) with 1 sample droplet and 6 mixes; every intermediate has at
-    most two consumers, so it is a valid Whisk DAG, but Whisk returns a 2-sample design.
+    more sample droplet than the optimum (NFM and LUTOSAP agree) on 2/255 targets (169, 235);
+    before the refinement pass it was 13 (also 67, 70, 71, 73, 77, 78, 81-85).
   - Sets NFM solved to optimality (15 of 2-3 targets, 4 of 5 targets): Whisk joint 0/1/0 ties on
-    15, uses more sample on 4, never less.
+    16, uses more sample on 3 ({128, 64, 192}, {192, 117, 31}, {250, 243, 56, 170, 52}), never
+    less. Before: ties on 15, more on 4.
   - 2-target sets against LUTOSAP's exact pair table (mix weights, at most 10 mixes): Whisk joint
-    1/0/0 needs 1-4 more mixes on 9/14 sets (e.g. {134, 17}: 9 against 13), fewer on 1.
-  The runs report "Saturated", so these designs are missing from the rewrite space, not cut off by
-  the time limit.
-- Scaling: the joint search takes about 2 minutes per cost setting at 5 targets and did not finish
-  in 25 minutes at 10 targets.
+    1/0/0 needs 1-4 more mixes on 8/14 sets (e.g. {134, 17}: 13 against 9), fewer on 1. Before:
+    more on 9/14.
+- The cause is the extractor, not the rewrite rules. In the saturated e-graph every concentration
+  j/256 holds mix(a, 2j - a) for every grid value a (checked for all 257 concentrations on the 13
+  single targets; test `rewrite_space_is_complete_and_sample_optimum_is_found`), so every 1:1
+  design on the grid is in it, the optima above included. The extractor keeps one cheapest
+  sub-design per concentration, chosen before it knows which spare droplets the rest of the
+  design will use. For 84/256, two 5/32 sub-designs tie at 1 sample droplet and 5 mixes; the one
+  kept uses both 1/2 droplets, so the optimum mix(1/2, 5/32) would need a second 1/2 run and
+  looks no cheaper than Whisk's 2-sample design. (An earlier version of this file blamed the
+  rewrite space because the runs report "Saturated"; that only shows the time limit was not the
+  cause.)
+- The extractor now ends with a refinement pass: it swaps one mix of the design at a time,
+  building the new children against the rest of the design so its spare droplets are free, and
+  keeps any swap that lowers the exact cost of the whole design. That fixes 11 of the 13 single
+  targets. At 1/0/0, 0/1/0 and 1/1/0 it improves joint designs on 0-2 sets per bench and makes
+  none worse. (With a storage weight, 1/0/20, the 2-3 target joint designs average 0.17 more
+  mixes and 0.04 less storage: storage is priced after extraction, so the pass does not see it.) The misses left need several steps changed at once: 169 and 235 need a chain rebuilt,
+  {134, 17} needs the whole 134 chain replaced. Keeping several tied sub-designs per
+  concentration, or exact extraction, would be the next step.
+- Scaling: before the refinement pass the joint search took about 2 minutes per cost setting at 5
+  targets and did not finish in 25 minutes at 10 targets. The pass adds about 7-19 s per single
+  target and brings one 5-target set to about 4 minutes per cost setting (joint, merged and
+  separate designs together).
 
 ## 2. Robustness
 
 | Method | Worst at 5% (single / 2-3 / 5 targets) | Robust (single) | Notes |
 |---|---|---|---|
-| Whisk 0/1/0, joint | 2.79 / 3.44 / 4.16 | 2% | |
-| Whisk separate 1/1/0 | – / 2.65 / 3.02 | – | |
+| Whisk 0/1/0, joint | 2.80 / 3.40 / 4.16 | 2% | |
+| Whisk separate 1/1/0 | – / 2.61 / 3.04 | – | |
 | NFM / Flow | 2.98 / 3.30 / 3.90 | 2% | |
 | LUTOSAP balanced | 2.24 / 2.68 / 2.47 | 4% | most robust 1:1 method |
 | MTC | 3.44 / 3.67 / 3.87 | 1% | also rounds up to 1 step with exact splits |
@@ -60,13 +81,14 @@ Averages per design; mixes / sample droplets.
 - Every 1:1 design, Whisk's or a baseline's, misses the half-step bound at 5% for 93-100% of
   targets. Only the two methods that leave the 1:1 model reach it: Poddar's at 2.7x the mixes and
   4x the sample, Zhong's at similar mixes but with a reservoir merge and a tolerance on the target.
-- Sharing costs robustness: joint designs are the least robust Whisk designs (3.04 against 2.65
-  for separate at 2-3 targets, 3.71 against 3.02 at 5).
+- Sharing costs robustness: joint designs are the least robust Whisk designs (1/1/0: 2.99 against
+  2.61 for separate at 2-3 targets, 3.81 against 3.04 at 5).
 - Robustness varies a lot between designs of the same cost. For single targets, the most robust
   1:1 design from any method that uses no more sample and no more mixes than Whisk 0/1/0 has a
   worst case of 2.00 steps against Whisk's 2.79 (28% lower). Choosing among Whisk's own 15
   designs per 2-3 target set (3 kinds x 5 costs) lowers the worst target of a set from 3.95 to
-  2.48 steps, for 3.2 more mixes and 1.3 more sample droplets.
+  2.48 steps, for 3.2 more mixes and 1.3 more sample droplets. Both figures were measured on the
+  designs from before the refinement pass and were not recomputed.
 - At 5% the worst case is linear in the split errors: across all single-target outputs it
   correlates 1.000 with the l1 norm of the first-order sensitivity. So robustness can be priced
   as a sum of per-mix terms (the effect of a mix's unbalanced split is proportional to the
@@ -78,17 +100,17 @@ Averages per design; mixes / sample droplets.
 
 | Method | Its objective | Whisk setting | Result |
 |---|---|---|---|
-| NFM / Flow | sample, tie-break mixes | 0.01/1/0 | Same designs as 0/1/0 on all three multi-target benches: still 1.5 mixes above NFM at 2-3 targets. The gap is search space, not cost. |
+| NFM / Flow | sample, tie-break mixes | 0.01/1/0 | Same designs as 0/1/0 on all three multi-target benches: still 1.4 mixes above NFM at 2-3 targets. The gap is the extractor, not cost. |
 | XNFM | as NFM, more layers | 0.01/1/0 | Nothing to add beyond NFM; Whisk's space already covers the 1/256 grid at any depth. |
-| LUTOSAP | weights on mixes and sample (no buffer term) | 1/0/0, 0/1/0, 1/1/0 | Direct match. Whisk wins at 3+ targets (LUTOSAP pairs greedily), loses on exact pairs and 13 single targets (rewrite gap above). |
-| MTC | fewest mixes, no storage | 1/0/20 | Storage only falls to 1.43 (2-3 targets) and 2.33 (5 targets); zero on 3/23 sets. MTC reaches zero storage only by rounding, which Whisk's exact space excludes. |
+| LUTOSAP | weights on mixes and sample (no buffer term) | 1/0/0, 0/1/0, 1/1/0 | Direct match. Whisk wins at 3+ targets (LUTOSAP pairs greedily), loses on 8/14 exact pairs and 2 single targets (extractor gap above). |
+| MTC | fewest mixes, no storage | 1/0/20 | Storage only falls to 1.39 (2-3 targets) and 2.25 (5 targets); zero on 3/23 sets. MTC reaches zero storage only by rounding, which Whisk's exact space excludes. |
 | RSM | sample, by sharing bit-scanning trees | merged strategy | Whisk merged 1/0/0 uses 1.2 more mixes than RSM: its per-target trees share fewer nodes. Emulating RSM needs a sharing-aware choice of trees, not new weights; joint already does better. |
 | REMIA | sample, shared exponential-dilution forest | 0/1/0 | Whisk joint uses 1.0 (2-3 targets) and 3.7 (5 targets) fewer sample droplets. |
 | Poddar, Zhong | robustness | none | Not reachable: both need merges of 3 or more droplets. |
 
 Summary: every 1:1 baseline's objective is already a Whisk weight setting, and with the matching
-setting Whisk does as well or better except where a design is missing from its rewrite space.
-Re-weighting cannot close that gap or produce MTC's zero-storage chains. What re-weighting cannot
+setting Whisk does as well or better except where its extractor misses a design that is in the
+e-graph. Re-weighting cannot close that gap or produce MTC's zero-storage chains. What re-weighting cannot
 express today is robustness; a first-order sensitivity term (section 2) would cover it inside the
 1:1 model.
 
