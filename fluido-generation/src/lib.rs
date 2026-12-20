@@ -6,8 +6,22 @@ use fluido_types::{
 };
 use std::{collections::HashSet, time::Duration};
 
+mod dp_extractor;
 mod extractor;
+use dp_extractor::{DpDesign, DpExtractor};
 use extractor::GreedyDAGExtractor;
+
+/// How a design is read off the saturated e-graph.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Extractor {
+    /// `GreedyDAGExtractor`: one best sub-design per concentration, then local refinement. No
+    /// optimality guarantee.
+    #[default]
+    Greedy,
+    /// `DpExtractor`: dynamic programming over the droplets still owed, which is exact including
+    /// droplet reuse. If it runs out of states before finding any design, `Greedy` is used.
+    Dp,
+}
 
 define_language! {
     pub enum MixLang {
@@ -345,28 +359,38 @@ pub fn saturate(
     time_limit: u64,
     input_space: &[Fluid],
 ) -> Result<Sequence, MixerGenerationError> {
-    saturate_with_cost(target_concentration, time_limit, input_space, CostConfig::default())
+    saturate_with_cost(
+        target_concentration,
+        time_limit,
+        input_space,
+        CostConfig::default(),
+        Extractor::default(),
+    )
 }
 
-/// Like `saturate`, but with an explicit cost configuration. Every configuration is extracted
-/// with the DAG-aware extractor (`GreedyDAGExtractor`), which prices each candidate exactly as
-/// the mixer graph will be built: a mix used u times runs ⌈u/2⌉ times (one run yields two
-/// droplets) and each run draws its inputs once.
+/// Like `saturate`, but with an explicit cost configuration and extractor. Both extractors price
+/// each candidate exactly as the mixer graph will be built: a mix used u times runs ⌈u/2⌉ times
+/// (one run yields two droplets) and each run draws its inputs once.
 pub fn saturate_with_cost(
     target_concentration: Concentration,
     time_limit: u64,
     input_space: &[Fluid],
     cost: CostConfig,
+    extractor: Extractor,
 ) -> Result<Sequence, MixerGenerationError> {
     let (egraph, targets) = saturate_targets(std::slice::from_ref(&target_concentration), time_limit)?;
     let target = targets[0];
 
-    // DAG-aware extractor for every cost configuration: a mix used twice is one physical
-    // operation, and each candidate is priced exactly as the mixer graph will be built (see
-    // `GreedyDAGExtractor`).
-    let (best_expr, extracted_cost) = GreedyDAGExtractor::new(concentrations(input_space), cost)
-        .find_best(&egraph, target)
-        .ok_or(MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?;
+    let dp = match extractor {
+        Extractor::Greedy => None,
+        Extractor::Dp => dp_design(&egraph, &[target], input_space, cost),
+    };
+    let (best_expr, extracted_cost) = match dp {
+        Some(mut design) => (design.exprs.remove(0), design.total),
+        None => GreedyDAGExtractor::new(concentrations(input_space), cost)
+            .find_best(&egraph, target)
+            .ok_or(MixerGenerationError::NoValidMixerFound(target_concentration.clone()))?,
+    };
 
     // Non-finite cost means every extracted candidate relied on a concentration we don't have.
     if !extracted_cost.is_finite() {
@@ -388,8 +412,33 @@ pub fn saturate_with_cost(
     Ok(sequence)
 }
 
+/// Runs the DP extractor and reports how far its design is proven.
+fn dp_design(
+    egraph: &EGraph<MixLang, ArithmeticAnalysis>,
+    targets: &[Id],
+    input_space: &[Fluid],
+    cost: CostConfig,
+) -> Option<DpDesign> {
+    let state_limit =
+        env_usize("FLUIDO_DP_STATE_LIMIT").map_or(DpExtractor::DEFAULT_STATE_LIMIT, |v| v as u64);
+    let design = DpExtractor::new(concentrations(input_space), cost)
+        .with_state_limit(state_limit)
+        .find_best(egraph, targets);
+    match &design {
+        Some(d) if d.proven => {
+            println!("dp: optimal, {} mixes, {} reactants", d.mixes, d.reactants)
+        }
+        Some(d) => println!(
+            "dp: state limit reached, {} mixes, {} reactants; best up to {} mixes",
+            d.mixes, d.reactants, d.exact_up_to
+        ),
+        None => println!("dp: no design found, using the greedy extractor"),
+    }
+    design
+}
+
 /// Saturates one e-graph seeded with every target and extracts a single shared design that
-/// builds all of them (see `GreedyDAGExtractor::find_best_multi`). An intermediate one target
+/// builds all of them (see `GreedyDAGExtractor::find_best_multi` and `DpExtractor`). An intermediate one target
 /// makes can feed another, and its cost is counted once per physical instance across the whole
 /// design, so the joint cost is at most the sum of the targets' separate costs.
 pub fn saturate_multi_with_cost(
@@ -397,8 +446,33 @@ pub fn saturate_multi_with_cost(
     time_limit: u64,
     input_space: &[Fluid],
     cost: CostConfig,
+    extractor: Extractor,
 ) -> Result<MultiSequence, MixerGenerationError> {
     let (egraph, targets) = saturate_targets(target_concentrations, time_limit)?;
+    if extractor == Extractor::Dp {
+        if let Some(design) = dp_design(&egraph, &targets, input_space, cost) {
+            let solo_exprs = targets
+                .iter()
+                .map(|&t| {
+                    dp_design(&egraph, &[t], input_space, cost)
+                        .map(|mut solo| solo.exprs.remove(0))
+                        .or_else(|| {
+                            GreedyDAGExtractor::new(concentrations(input_space), cost)
+                                .find_best(&egraph, t)
+                                .map(|(expr, _)| expr)
+                        })
+                })
+                .collect::<Option<Vec<_>>>()
+                .expect("every target of a joint design has a design");
+            return multi_sequence(
+                target_concentrations,
+                design.total,
+                design.mixes,
+                &design.exprs,
+                &solo_exprs,
+            );
+        }
+    }
     let unreachable = || {
         // Name the first target that has no valid mixer on its own, or the first target if each
         // is reachable alone (which can't happen: the joint design only adds to them).
@@ -425,6 +499,16 @@ pub fn saturate_multi_with_cost(
         .map(|&t| extractor.find_best(&egraph, t).ok_or_else(unreachable).map(|(e, _)| e))
         .collect::<Result<Vec<_>, _>>()?;
 
+    multi_sequence(target_concentrations, design.total, design.mixes, &design.exprs, &solo_exprs)
+}
+
+fn multi_sequence(
+    target_concentrations: &[Concentration],
+    cost: f64,
+    mixes: u64,
+    best_exprs: &[RecExpr<MixLang>],
+    solo_exprs: &[RecExpr<MixLang>],
+) -> Result<MultiSequence, MixerGenerationError> {
     let normalize = |exprs: &[RecExpr<MixLang>]| {
         exprs
             .iter()
@@ -435,15 +519,15 @@ pub fn saturate_multi_with_cost(
             })
             .collect::<Result<Vec<_>, _>>()
     };
-    let best_exprs = normalize(&design.exprs)?;
-    let solo_exprs = normalize(&solo_exprs)?;
+    let best_exprs = normalize(best_exprs)?;
+    let solo_exprs = normalize(solo_exprs)?;
     for (target, expr) in target_concentrations.iter().zip(&best_exprs) {
         println!("{target}: {expr}");
     }
-    println!("joint cost {} ({} mixes)", design.total, design.mixes);
+    println!("joint cost {cost} ({mixes} mixes)");
     Ok(MultiSequence {
-        cost: design.total,
-        mixes: design.mixes,
+        cost,
+        mixes,
         best_exprs,
         solo_exprs,
     })

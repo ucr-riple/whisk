@@ -1,8 +1,8 @@
 mod cmd;
 
 use clap::Parser;
-use cmd::Args;
-use fluido_core::{Config, LogConfig, MixerGenerationConfig, MixerGenerator};
+use cmd::{Args, ExtractorArg};
+use fluido_core::{Config, Extractor, LogConfig, MixerGenerationConfig, MixerGenerator};
 use fluido_types::{cost::CostConfig, fluid::{Concentration, Fluid}};
 
 fn main() -> anyhow::Result<()> {
@@ -73,8 +73,13 @@ impl From<Args> for Config {
     fn from(value: Args) -> Self {
         let time_limit = value.time_limit;
 
+        let extractor = match value.extractor {
+            ExtractorArg::Greedy => Extractor::Greedy,
+            ExtractorArg::Dp => Extractor::Dp,
+        };
         let mixer_generation_config =
-            MixerGenerationConfig::new(time_limit, MixerGenerator::EqualitySaturation);
+            MixerGenerationConfig::new(time_limit, MixerGenerator::EqualitySaturation)
+                .with_extractor(extractor);
         let logging_config = LogConfig::new(
             value.show_dot,
             value.show_ir,

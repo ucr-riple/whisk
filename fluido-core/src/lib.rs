@@ -1,3 +1,4 @@
+pub use fluido_generation::Extractor;
 use fluido_generation::Sequence;
 use fluido_ir::{graph::Graph, ir_builder::IRBuilder};
 #[cfg(feature = "regalloc")]
@@ -114,6 +115,7 @@ pub enum MixerGenerator {
 pub struct MixerGenerationConfig {
     time_limit: u64,
     generator: MixerGenerator,
+    extractor: Extractor,
 }
 
 impl MixerGenerationConfig {
@@ -121,7 +123,13 @@ impl MixerGenerationConfig {
         Self {
             time_limit,
             generator,
+            extractor: Extractor::default(),
         }
+    }
+
+    pub fn with_extractor(mut self, extractor: Extractor) -> Self {
+        self.extractor = extractor;
+        self
     }
 }
 
@@ -132,6 +140,7 @@ fn generate_mixer_sequence(
     time_limit: u64,
     mixer_generator: MixerGenerator,
     cost_config: CostConfig,
+    extractor: Extractor,
 ) -> Result<Sequence, MixerGenerationError> {
     match mixer_generator {
         MixerGenerator::EqualitySaturation => {
@@ -140,6 +149,7 @@ fn generate_mixer_sequence(
                 time_limit,
                 input_space,
                 cost_config,
+                extractor,
             )?;
             Ok(generated_mixer_sequence)
         }
@@ -293,6 +303,7 @@ pub fn multi_target_candidates(
         config.generation.time_limit,
         input_space,
         config.cost,
+        config.generation.extractor,
     )?;
     [
         (MultiTargetStrategy::Joint, &sequence.best_exprs),
@@ -360,6 +371,7 @@ pub fn search_mixer_design(
 ) -> Result<MixerDesign, FluidoError> {
     let mixer_generator = config.generation.generator;
     let time_limit = config.generation.time_limit;
+    let extractor = config.generation.extractor;
 
     let mixer_sequence = generate_mixer_sequence(
         target_concentration,
@@ -367,6 +379,7 @@ pub fn search_mixer_design(
         time_limit,
         mixer_generator,
         config.cost,
+        extractor,
     )?;
 
     let expr_str = format!("{}", mixer_sequence.best_expr);

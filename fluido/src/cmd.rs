@@ -1,4 +1,12 @@
-use clap::Parser;
+use clap::{Parser, ValueEnum};
+
+#[derive(ValueEnum, Debug, Clone, Copy)]
+pub enum ExtractorArg {
+    /// One best sub-design per concentration, then local refinement.
+    Greedy,
+    /// Dynamic programming over the droplets still owed: exact, droplet reuse included.
+    Dp,
+}
 
 /// Searching a mixer configuration from given input space and target concantration.
 #[derive(Parser, Debug)]
@@ -17,6 +25,10 @@ pub struct Args {
     /// Time limit in seconds.
     #[arg(long)]
     pub time_limit: u64,
+
+    /// How the design is extracted from the saturated e-graph.
+    #[arg(long, value_enum, default_value = "greedy")]
+    pub extractor: ExtractorArg,
 
     /// Show dot output of the produced mixer graph
     #[arg(long)]
